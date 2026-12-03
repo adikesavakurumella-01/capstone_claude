@@ -36,6 +36,7 @@ claude_capstone/
 │   ├── transformer.py     # RawData → validated Pydantic model instances
 │   ├── generator.py       # Pydantic models → YAML files in data/output/
 │   └── validator.py       # Validation logic used by validate_yaml.py
+├── run_pipeline.py        # CLI entrypoint: ingest → transform → generate (--source-doc, --output-dir)
 ├── validate_yaml.py       # CLI entrypoint: validates all YAMLs; exit 0 = pass, exit 1 = fail
 ├── data/
 │   ├── source/            # Input files: .docx value-chain + reference .yaml (ADD HERE)
@@ -82,11 +83,12 @@ graph TD
 | Component | Responsibility |
 |-----------|---------------|
 | `src/models.py` | Defines the canonical schema: `AIFit` enum, `Activity`, `Step`, `Process`, `ProcessLibrary` Pydantic models. Single source of truth for field names and validation rules. |
-| `src/ingestion.py` | `DocxReader` class: opens the `.docx`, walks paragraphs and tables, returns a raw `dict` matching the value-chain hierarchy. No model logic here — raw extraction only. |
+| `src/ingestion.py` | `DocxReader` class: opens the `.docx`, walks paragraphs and tables, returns a raw `dict` matching the value-chain hierarchy. No model logic here — raw extraction only. **Raises `IngestionError` with the offending paragraph/heading if no processes or activities are found, ensuring structural mismatches fail fast with an actionable message.** |
 | `src/transformer.py` | `transform(raw_dict) → ProcessLibrary`: maps raw dict keys to Pydantic model fields, sets missing fields to `None`, validates AI-fit classifications are within the enum. |
-| `src/generator.py` | `generate(library, output_dir)`: serialises each `Process` to a YAML file using `PyYAML`. Preserves field ordering. Writes to `data/output/`. |
-| `src/validator.py` | `validate_all(output_dir) → list[ValidationError]`: parses every `.yaml` in the output directory, checks required fields, checks no missing AI-fit. Used by `validate_yaml.py`. |
-| `validate_yaml.py` | CLI script: calls `validator.validate_all()`, prints a pass/fail report, exits 0 or 1. |
+| `src/generator.py` | `generate(library, output_dir)`: serialises each `Process` to a YAML file using `PyYAML`. Preserves field ordering. Writes to `data/output/`. **`PROTECTED_FILES` constant lists filenames that must never be overwritten (e.g., `product-development-and-pricing.yaml`); raises `ValueError` before writing if matched.** |
+| `src/validator.py` | `validate_all(output_dir) → list[ValidationError]`: parses every `.yaml` in the output directory, checks required fields, checks no missing AI-fit. `check_terminology(library) → list[str]`: scans all free-text fields for forbidden terms (`automation`, `automated`, `already automated`). Used by `validate_yaml.py`. |
+| `run_pipeline.py` | CLI entrypoint: accepts `--source-doc` and `--output-dir` arguments; orchestrates `DocxReader → transformer → generator` in a single command. Used for end-to-end execution and Stage 7 verification. |
+| `validate_yaml.py` | CLI script: calls `validator.validate_all()` and `validator.check_terminology()`, prints a pass/fail report, exits 0 or 1. |
 
 ## Data Models
 
@@ -122,6 +124,7 @@ classDiagram
         +str ai_fit_rationale
         +str ai_fit_boundary
     }
+    note for Activity "ai_fit, ai_fit_rationale, ai_fit_boundary are REQUIRED (non-Optional).\nContent fields (stakeholders…key_controls) are Optional — set to null when absent."
     class AIFit {
         <<enumeration>>
         ai_agent
