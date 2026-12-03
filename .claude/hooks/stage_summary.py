@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Stop hook — displays current SDLC pipeline state as a summary table."""
 import os
+import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 SDLC_DIR = "sdlc"
 

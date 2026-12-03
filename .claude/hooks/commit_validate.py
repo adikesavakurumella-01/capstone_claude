@@ -7,6 +7,9 @@ import json
 import re
 import sys
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 CONVENTIONAL_RE = re.compile(
     r'^(feat|fix|docs|test|chore|refactor|style|ci|perf|build)(\([a-z0-9_/-]+\))?: .{1,100}$'
 )

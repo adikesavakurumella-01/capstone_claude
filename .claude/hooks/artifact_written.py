@@ -4,6 +4,9 @@ import os
 import json
 import sys
 
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 SDLC_ARTIFACTS = {
     "requirements.md":      "Stage 1 — Requirements",
     "architecture.md":      "Stage 2 — Architecture",
