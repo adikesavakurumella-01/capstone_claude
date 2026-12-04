@@ -44,7 +44,7 @@ but all other tasks can proceed without them using mock/fixture data.
     - `IngestionError` message identifies the offending heading/paragraph
     - Works with a minimal fixture `.docx` created in tests (does not require real source file)
 
-- [ ] T-04: Transformer — maps raw ingestion dict to validated Pydantic ProcessLibrary
+- [x] T-04: Transformer — maps raw ingestion dict to validated Pydantic ProcessLibrary
   - **Files**: `src/transformer.py`
   - **Dependencies**: T-02, T-03
   - **Acceptance**:
