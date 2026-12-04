@@ -77,7 +77,7 @@ but all other tasks can proceed without them using mock/fixture data.
 
 ### Phase 3: CLI Entrypoints
 
-- [ ] T-07: `run_pipeline.py` — end-to-end pipeline CLI
+- [x] T-07: `run_pipeline.py` — end-to-end pipeline CLI
   - **Files**: `run_pipeline.py`
   - **Dependencies**: T-03, T-04, T-05
   - **Acceptance**:
