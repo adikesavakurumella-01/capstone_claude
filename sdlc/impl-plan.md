@@ -161,7 +161,7 @@ but all other tasks can proceed without them using mock/fixture data.
 
 ### Phase 5: Integration
 
-- [ ] T-15: Integration test — end-to-end pipeline with fixture data
+- [x] T-15: Integration test — end-to-end pipeline with fixture data
   - **Files**: `tests/test_integration.py`
   - **Dependencies**: T-07, T-08, T-09, T-10, T-11, T-12, T-13, T-14
   - **Acceptance**:
