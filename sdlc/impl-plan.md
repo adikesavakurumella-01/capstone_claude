@@ -109,7 +109,7 @@ but all other tasks can proceed without them using mock/fixture data.
     - `sample_raw_dict` fixture returns a raw dict matching `DocxReader.extract()` output shape
     - All fixtures are session-scoped where safe
 
-- [ ] T-10: Model tests — validate Pydantic model behaviour
+- [x] T-10: Model tests — validate Pydantic model behaviour
   - **Files**: `tests/test_models.py`
   - **Dependencies**: T-02, T-09
   - **Acceptance**:
