@@ -99,7 +99,7 @@ but all other tasks can proceed without them using mock/fixture data.
 
 ### Phase 4: Unit Tests
 
-- [ ] T-09: Test fixtures — shared pytest fixtures for all test modules
+- [x] T-09: Test fixtures — shared pytest fixtures for all test modules
   - **Files**: `tests/conftest.py`
   - **Dependencies**: T-02
   - **Acceptance**:
