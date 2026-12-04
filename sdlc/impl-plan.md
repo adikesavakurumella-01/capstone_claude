@@ -86,7 +86,7 @@ but all other tasks can proceed without them using mock/fixture data.
     - Exits with code 1 and a clear message on `IngestionError` or `ValueError`
     - `--help` displays usage
 
-- [ ] T-08: `validate_yaml.py` — YAML validation CLI
+- [x] T-08: `validate_yaml.py` — YAML validation CLI
   - **Files**: `validate_yaml.py`
   - **Dependencies**: T-06
   - **Acceptance**:
