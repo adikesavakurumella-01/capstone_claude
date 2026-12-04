@@ -14,14 +14,14 @@ but all other tasks can proceed without them using mock/fixture data.
 
 ### Phase 1: Foundation
 
-- [ ] T-01: Project setup — scaffold directory structure and packaging config
+- [x] T-01: Project setup — scaffold directory structure and packaging config
   - **Files**: `pyproject.toml`, `requirements.txt`, `src/__init__.py`,
     `data/source/.gitkeep`, `data/output/.gitkeep`, `tests/__init__.py`
   - **Dependencies**: None
   - **Acceptance**: `pip install -e .` succeeds; `pytest --collect-only` runs without import errors;
     all directories exist in repo
 
-- [ ] T-02: Data models — define canonical Pydantic schema
+- [x] T-02: Data models — define canonical Pydantic schema
   - **Files**: `src/models.py`
   - **Dependencies**: T-01
   - **Acceptance**:
