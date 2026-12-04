@@ -35,7 +35,7 @@ but all other tasks can proceed without them using mock/fixture data.
 
 ### Phase 2: Core Pipeline Components
 
-- [ ] T-03: Document ingestion — DocxReader extracts raw process structure from `.docx`
+- [x] T-03: Document ingestion — DocxReader extracts raw process structure from `.docx`
   - **Files**: `src/ingestion.py`
   - **Dependencies**: T-01, T-02
   - **Acceptance**:
