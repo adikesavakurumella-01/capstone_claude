@@ -1,0 +1,149 @@
+slug: policy-issuance-servicing
+title: Policy Issuance & Servicing (Policy Administration)
+family: industry
+domain: life, health
+maturity: draft
+updated: '2026-12-04'
+summary: Activity-level breakdown of the Policy Issuance & Servicing (Policy Administration) value-chain
+  function for Life & Health insurance, covering 5 process steps with AI-fit classification derived from
+  automation-level analysis of the source value-chain document.
+stages:
+- id: policy-setup-in-force-creation
+  name: Policy Setup & In-Force Creation (3.1)
+  does: 'Covers 6 activities: Policy record creation & validation; Benefit, rider and limit configuration;
+    Beneficiary, assignment and trust recording; Premium schedule & billing instruction set-up; Contract
+    issuance & delivery confirmation; Cooling-off / free-look management.'
+  inputs: []
+  outputs: []
+  systems:
+  - PAS new-business creation with product configuration validation
+  - Product configurator with table-driven benefit structures
+  - complex/legacy products still need manual set-up
+  - RPA plus document extraction
+  - ambiguous nomination wording requires human interpretation
+  - Billing engine with direct-debit/credit-card mandate registration
+  - Document generation and e-delivery with tracked acknowledgement
+  - PAS free-look workflow
+  agentic:
+    support: agent
+    does: Beneficiary, assignment and trust recording (OCR/NLP extraction from nomination forms); Contract
+      issuance & delivery confirmation (generative AI policy summary).
+    limit: 'Does not apply to: Policy record creation & validation (No); Benefit, rider and limit configuration
+      (No); Premium schedule & billing instruction set-up (No); Cooling-off / free-look management (No).'
+    data:
+    - clients_own
+    precision: screen
+- id: endorsements-changes
+  name: Endorsements & Changes (3.2)
+  does: 'Covers 7 activities: Contact / address / bank-detail change; Beneficiary / nominee change; Sum
+    assured / rider amendment; Premium mode / payer / frequency change; Health-specific: plan / benefit
+    / network change; Complex / non-standard alteration handling; Endorsement document generation & confirmation.'
+  inputs: []
+  outputs: []
+  systems:
+  - Self-service portal plus RPA for address changes
+  - the regional Quick Win targeting 30% backlog reduction in 60 days
+  - RPA plus eKYC re-verification
+  - legacy paper mandates keep a manual residue
+  - Amendment workflow
+  - increases trigger fresh underwriting (Auto-Refer or Require-Medicals)
+  - Billing engine recalculation with mandate update
+  - Benefit configuration workflow with waiting-period rules re-applied
+  agentic:
+    support: agent
+    does: Beneficiary / nominee change (signature-verification computer vision); Sum assured / rider amendment
+      (predictive triage on which amendments need underwriting); Complex / non-standard alteration handling
+      (Yes (assistive) — case summarisation and precedent retrieval); Endorsement document generation
+      & confirmation (generative AI change-explanation wording).
+    limit: 'Does not apply to: Contact / address / bank-detail change (structured transaction); Premium
+      mode / payer / frequency change (No); Health-specific: plan / benefit / network change (needs eligibility
+      and waiting-period assessment).'
+    data:
+    - clients_own
+    precision: screen
+- id: billing-collections-reinstatements
+  name: Billing, Collections & Reinstatements (3.3)
+  does: 'Covers 7 activities: Premium notice & billing cycle execution; Auto-debit / gateway collection
+    & retry; Payment reconciliation & suspense clearing; Grace-period and lapse-risk monitoring; Lapse
+    processing & non-forfeiture application; Reinstatement / revival assessment; Policy loan, dividend
+    and bonus administration.'
+  inputs: []
+  outputs: []
+  systems:
+  - Billing engine with omnichannel notice delivery
+  - Direct debit/card gateway with dunning logic
+  - 'Daily finance reconciliation (regional target: error <1%)'
+  - unmatched items are worked manually
+  - Lapse-prediction model plus proactive workflow (regional Quick Win)
+  - PAS non-forfeiture rules engine
+  - Auto-Refer to underwriting for evidence
+  - reinstatement underwriting remains the manual bottleneck in this step
+  agentic:
+    support: agent
+    does: Premium notice & billing cycle execution (send-time and channel optimisation); Auto-debit /
+      gateway collection & retry (retry-timing and failure-propensity models); Payment reconciliation
+      & suspense clearing (matching ML and anomaly detection on breaks); Grace-period and lapse-risk monitoring
+      (lapse-propensity prediction); Reinstatement / revival assessment (triage scoring to STP clean short-gap
+      revivals).
+    limit: 'Does not apply to: Lapse processing & non-forfeiture application (contractual rules); Policy
+      loan, dividend and bonus administration (No).'
+    data:
+    - clients_own
+    precision: screen
+- id: portfolio-maintenance-data-quality
+  name: Portfolio Maintenance & Data Quality (3.4)
+  does: 'Covers 7 activities: Automated data-quality rule execution; Data remediation & cleansing; Customer-record
+    consolidation (customer 360); Health-specific: provider network & fee-schedule administration; Regulatory
+    & statutory reporting extraction; Unclaimed / dormant policy tracing; Document and correspondence
+    archive management.'
+  inputs: []
+  outputs: []
+  systems:
+  - RPA remediation bots for patterned defects
+  - residual manual clean-up
+  - MDM/customer-360 layer
+  - foundational to the unified customer and distributor view
+  - Provider management module
+  - contract negotiation is manual
+  - Automated regulatory-report generation from the warehouse
+  - Automated flagging plus third-party tracing
+  agentic:
+    support: agent
+    does: 'Automated data-quality rule execution (anomaly and outlier detection on policy data); Data
+      remediation & cleansing (auto-correction suggestions with confidence thresholds); Customer-record
+      consolidation (customer 360) (entity resolution / probabilistic matching); Health-specific: provider
+      network & fee-schedule administration (OCR/NLP of provider contracts, outlier tariff detection);
+      Unclaimed / dormant policy tracing (record-linkage and address-tracing models); Document and correspondence
+      archive management (auto-classification and retention tagging).'
+    limit: 'Does not apply to: Regulatory & statutory reporting extraction (No).'
+    data:
+    - clients_own
+    precision: screen
+- id: maturity-surrender-termination-portability
+  name: Maturity, Surrender & Termination / Portability (3.5)
+  does: 'Covers 7 activities: Maturity / survival benefit identification & notice; Surrender / maturity
+    value calculation; Retention conversation & alternatives offer; Payout verification & disbursement;
+    Termination processing & records closure; Regulatory and customer notification of termination; Health-specific:
+    portability & continuity certificate issuance.'
+  inputs: []
+  outputs: []
+  systems:
+  - PAS event calendar with automated pre-maturity notices
+  - PAS/actuarial calculation engine
+  - 'Barrier: relationship-based save conversation'
+  - analytics supplies the trigger and the offer set
+  - Payment hub with eKYC re-verification
+  - high-value payouts require dual human authorisation
+  - PAS termination workflow with downstream event propagation
+  - Document generation with e-delivery
+  agentic:
+    support: agent
+    does: Retention conversation & alternatives offer (surrender-propensity models and next-best-offer);
+      Payout verification & disbursement (computer vision on bank documents, fraud anomaly detection);
+      Regulatory and customer notification of termination (generative AI for reason-specific wording).
+    limit: 'Does not apply to: Maturity / survival benefit identification & notice (No); Surrender / maturity
+      value calculation (actuarial rules); Termination processing & records closure (No); Health-specific:
+      portability & continuity certificate issuance (No).'
+    data:
+    - clients_own
+    precision: screen

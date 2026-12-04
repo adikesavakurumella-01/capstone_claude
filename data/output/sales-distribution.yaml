@@ -1,0 +1,189 @@
+slug: sales-distribution
+title: Sales & Distribution
+family: industry
+domain: life, health
+maturity: draft
+updated: '2026-12-04'
+summary: Activity-level breakdown of the Sales & Distribution value-chain function for Life & Health insurance,
+  covering 7 process steps with AI-fit classification derived from automation-level analysis of the source
+  value-chain document.
+stages:
+- id: prospecting-lead-generation
+  name: Prospecting & Lead Generation (1.1)
+  does: 'Covers 6 activities: Multi-channel lead ingestion; Lead de-duplication & data enrichment; Lead
+    scoring & propensity ranking; Dynamic allocation to agent/tier; Next-best-action prompting; First
+    contact & qualification call.'
+  inputs: []
+  outputs: []
+  systems:
+  - API/webhook ingestion into CRM
+  - campaign UTM tagging
+  - bank core-system feed for bancassurance
+  - CRM de-dupe engine plus customer 360 / MDM
+  - Lead-scoring model on CRM
+  - AI sales assistant in the agency cockpit
+  - agent decides whether to act
+  - 'Barrier: trust-based, conversational, licence-bound'
+  agentic:
+    support: agent
+    does: Lead de-duplication & data enrichment (entity-resolution/fuzzy-matching ML); Lead scoring &
+      propensity ranking (predictive propensity/APE models); Dynamic allocation to agent/tier (allocation
+      optimisation); Next-best-action prompting (NBA recommender, generative AI for outreach copy).
+    limit: 'Does not apply to: Multi-channel lead ingestion (deterministic integration); First contact
+      & qualification call (relationship activity).'
+    data:
+    - clients_own
+    precision: screen
+- id: pre-sales-needs-analysis-product-advice
+  name: Pre-Sales Needs Analysis & Product Advice (1.2)
+  does: 'Covers 6 activities: e-FNA / financial needs analysis capture; Protection-gap and affordability
+    calculation; Product shortlisting & "People Like You" comparison; Suitability & multi-line advice
+    conversation; FNA approval, audit trail & suitability record; Illustration generation & disclosure
+    delivery.'
+  inputs: []
+  outputs: []
+  systems:
+  - Needs-analysis calculator embedded in the e-FNA tool
+  - Product comparison engine and cohort analytics
+  - agent curates the final shortlist
+  - 'Barrier: regulated advice, human judgement and conduct accountability'
+  - FNA approval workflow with exception sampling
+  - full-population AI review is the emerging pattern
+  agentic:
+    support: agent_assisted
+    does: Product shortlisting & "People Like You" comparison (recommender/collaborative-filtering models);
+      Suitability & multi-line advice conversation (Yes (assistive only) — generative AI sales-kit summaries,
+      objection handling); FNA approval, audit trail & suitability record (NLP anomaly detection on mis-selling
+      patterns).
+    limit: 'Does not apply to: e-FNA / financial needs analysis capture (data capture); Protection-gap
+      and affordability calculation (deterministic actuarial calculation); Illustration generation & disclosure
+      delivery (No).'
+    data:
+    - clients_own
+    precision: screen
+- id: digital-quote-application
+  name: Digital Quote & Application (1.3)
+  does: 'Covers 7 activities: Quick quote generation; Application pre-population from FNA/CRM; Health
+    declaration & reflex questioning; eKYC identity & biometric verification; Document upload, classification
+    & OCR extraction; NIGO / completeness validation; e-Signature & first-premium collection.'
+  inputs: []
+  outputs: []
+  systems:
+  - Pricing/rating engine exposed through the quote API
+  - CRM/e-FNA to ePurchase integration
+  - digital HKID
+  - Document classification and OCR service
+  - core lever behind the NIGO <5 per 1,000 target
+  agentic:
+    support: agent
+    does: Health declaration & reflex questioning (adaptive/dynamic questioning models); eKYC identity
+      & biometric verification (computer vision for document/liveness, NLP for name screening); Document
+      upload, classification & OCR extraction (computer vision document capture, OCR/NLP extraction);
+      NIGO / completeness validation (predictive NIGO scoring to warn the agent pre-submission).
+    limit: 'Does not apply to: Quick quote generation (pricing rules); Application pre-population from
+      FNA/CRM (No); e-Signature & first-premium collection (No).'
+    data:
+    - clients_own
+    precision: screen
+- id: underwriting-decision-communication-sales-side-view
+  name: Underwriting & Decision Communication (Sales-side view) (1.4)
+  does: 'Covers 5 activities: Case submission & UW referral hand-off; Instant decision display at point
+    of sale; Requirement chase-up with the customer; Counter-offer / revised-terms discussion; Decision
+    status tracking & SLA visibility.'
+  inputs: []
+  outputs: []
+  systems:
+  - Straight system hand-off
+  - Auto-Refer routing where triage rules require a human
+  - Dynamic-underwriting page mapping dropdown answers to UW guidelines
+  - first matching rule returns decision, reason and rule ID
+  - Automated reminder workflow
+  - the persuasion conversation stays with the agent
+  - 'Barrier: judgement, negotiation and conduct risk'
+  - drives Not-Taken-Up rates
+  agentic:
+    support: agent
+    does: Requirement chase-up with the customer (chatbot/automated nudges with escalation); Counter-offer
+      / revised-terms discussion (Yes (assistive) — generative AI plain-language explanation of terms).
+    limit: 'Does not apply to: Case submission & UW referral hand-off (No); Instant decision display at
+      point of sale (rule engine output); Decision status tracking & SLA visibility (No).'
+    data:
+    - clients_own
+    precision: screen
+- id: policy-issuance-onboarding-sales-side-view
+  name: Policy Issuance & Onboarding (Sales-side view) (1.5)
+  does: 'Covers 5 activities: e-Policy and welcome pack generation; Policy and agent notification; Digital
+    onboarding & self-service activation; Onboarding journey communications; Welcome call / confirmation
+    of understanding.'
+  inputs: []
+  outputs: []
+  systems:
+  - Document generation/composition engine with e-policy delivery
+  - Event-driven notification (email/SMS/app push/agent cockpit alert)
+  - Customer portal onboarding with SSO/eKYC re-use
+  agentic:
+    support: agent
+    does: e-Policy and welcome pack generation (generative AI for personalised plain-language summaries);
+      Onboarding journey communications (send-time/content personalisation); Welcome call / confirmation
+      of understanding (Yes (assistive) — speech analytics and NLP QA on call recordings).
+    limit: 'Does not apply to: Policy and agent notification (No); Digital onboarding & self-service activation
+      (No).'
+    data:
+    - clients_own
+    precision: screen
+- id: ongoing-service-claims-support-agent-mediated
+  name: Ongoing Service & Claims Support (Agent-mediated) (1.6)
+  does: 'Covers 6 activities: Servicing request intake by agent; Claims guidance & document assistance;
+    Policy review / annual servicing conversation; Persistency / lapse-save outreach; Orphan-policy reallocation
+    & servicing; Complaint capture & closed-loop feedback.'
+  inputs: []
+  outputs: []
+  systems:
+  - Agent cockpit servicing forms plus customer self-service portal
+  - absence of self-service was the diagnosed backlog driver
+  - 'Barrier: emotionally sensitive, case-specific'
+  - high-value relationship activity
+  - 'Barrier: advice-regulated conversation'
+  - system supplies the trigger, not the conversation
+  - Lapse-prediction model plus proactive workflow (regional Quick Win)
+  - agent executes the save call
+  agentic:
+    support: agent_assisted
+    does: Servicing request intake by agent (chatbot/virtual assistant deflection to self-service); Claims
+      guidance & document assistance (generative AI claims-requirement copilot for the agent); Policy
+      review / annual servicing conversation (trigger models identifying life events and cover gaps);
+      Persistency / lapse-save outreach (lapse-propensity prediction); Complaint capture & closed-loop
+      feedback (NLP sentiment/theme classification of complaints).
+    limit: 'Does not apply to: Orphan-policy reallocation & servicing (No).'
+    data:
+    - clients_own
+    precision: screen
+- id: distributor-engagement-performance-management
+  name: Distributor Engagement & Performance Management (1.7)
+  does: 'Covers 6 activities: Agent recruitment screening & fit-and-proper checks; Training, LMS and certification
+    tracking; Compensation calculation (FYC, renewal, override, bonus); Performance dashboards & balance-of-performance
+    reporting; Campaigns, contests and recognition (MDRT, conventions); Sales coaching & capability intervention.'
+  inputs: []
+  outputs: []
+  systems:
+  - Onboarding automation with regulator licence-register integration
+  - manual licensing was a named regional pain point
+  - LMS with event calendar and AI development plans
+  - delivery of coaching remains human
+  - 'Real-time regional dashboards (target: 90% coverage)'
+  - Campaign management with reminders and self-service
+  - scheme design is human
+  - 'Barrier: leadership behaviour and relationship-based'
+  agentic:
+    support: agent_assisted
+    does: Agent recruitment screening & fit-and-proper checks (AI CV screening and interview scoring);
+      Training, LMS and certification tracking (AI-guided curriculum and skills-gap personalisation);
+      Compensation calculation (FYC, renewal, override, bonus) (anomaly detection on clawback/leakage
+      and reconciliation breaks); Performance dashboards & balance-of-performance reporting (driver analysis
+      and forecasting); Campaigns, contests and recognition (MDRT, conventions) (campaign-response propensity
+      targeting); Sales coaching & capability intervention (Yes (assistive) — AI insight packs and gamified
+      nudges).
+    limit: All activities in this stage carry an AI candidacy rating.
+    data:
+    - clients_own
+    precision: screen
