@@ -63,7 +63,7 @@ but all other tasks can proceed without them using mock/fixture data.
     - `PROTECTED_FILES = {"product-development-and-pricing.yaml"}` is defined as a module constant
     - All written files pass `yaml.safe_load()` without error
 
-- [ ] T-06: Validator — validate structure and terminology across all output YAMLs
+- [x] T-06: Validator — validate structure and terminology across all output YAMLs
   - **Files**: `src/validator.py`
   - **Dependencies**: T-02
   - **Acceptance**:
