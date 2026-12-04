@@ -128,7 +128,7 @@ but all other tasks can proceed without them using mock/fixture data.
     - `IngestionError` raised when a process has no activities
     - Fixture `.docx` is created programmatically in conftest (does not require real source file)
 
-- [ ] T-12: Transformer tests — raw dict to ProcessLibrary conversion
+- [x] T-12: Transformer tests — raw dict to ProcessLibrary conversion
   - **Files**: `tests/test_transformer.py`
   - **Dependencies**: T-04, T-09
   - **Acceptance**:
@@ -137,7 +137,7 @@ but all other tasks can proceed without them using mock/fixture data.
     - Invalid `ai_fit` value raises `ValueError`
     - Missing `ai_fit` raises `ValueError`
 
-- [ ] T-13: Generator tests — YAML file output and protection guard
+- [x] T-13: Generator tests — YAML file output and protection guard
   - **Files**: `tests/test_generator.py`
   - **Dependencies**: T-05, T-09
   - **Acceptance**:
@@ -146,7 +146,7 @@ but all other tasks can proceed without them using mock/fixture data.
     - Attempting to generate a file named `product-development-and-pricing.yaml` raises `ValueError`
     - Field order in output matches model field order
 
-- [ ] T-14: Validator tests — structure and terminology checks
+- [x] T-14: Validator tests — structure and terminology checks
   - **Files**: `tests/test_validator.py`
   - **Dependencies**: T-06, T-09
   - **Acceptance**:
