@@ -53,7 +53,7 @@ but all other tasks can proceed without them using mock/fixture data.
     - Missing or invalid `ai_fit` raises `ValueError` with field path in message
     - Returns a fully-validated `ProcessLibrary` instance
 
-- [ ] T-05: YAML generator — serialises ProcessLibrary to per-process YAML files
+- [x] T-05: YAML generator — serialises ProcessLibrary to per-process YAML files
   - **Files**: `src/generator.py`
   - **Dependencies**: T-02, T-04
   - **Acceptance**:
