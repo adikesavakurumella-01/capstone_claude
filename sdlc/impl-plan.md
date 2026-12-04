@@ -119,7 +119,7 @@ but all other tasks can proceed without them using mock/fixture data.
     - `AIFit` enum has exactly 4 members
     - `ProcessLibrary` with zero processes raises `ValidationError`
 
-- [ ] T-11: Ingestion tests — DocxReader unit tests using fixture documents
+- [x] T-11: Ingestion tests — DocxReader unit tests using fixture documents
   - **Files**: `tests/test_ingestion.py`
   - **Dependencies**: T-03, T-09
   - **Acceptance**:
