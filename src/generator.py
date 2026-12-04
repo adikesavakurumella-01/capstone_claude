@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import yaml
@@ -35,26 +36,49 @@ def _process_to_dict(proc: Process) -> dict:
     return {f: d[f] for f in _PROCESS_FIELDS}
 
 
+_UNSAFE_CHARS = re.compile(r"[^a-z0-9]+")
+
+
 def _safe_filename(name: str) -> str:
-    return name.lower().replace(" ", "-").replace("/", "-") + ".yaml"
+    """Derive a filesystem-safe filename from a process name.
+
+    Only lowercase alphanumerics are retained; every other character
+    (including path separators, '..', drive letters, etc.) is collapsed
+    into a single hyphen. This guarantees the result can never contain a
+    path separator or a traversal sequence, so the caller cannot escape
+    the intended output directory regardless of source document content.
+    """
+    slug = _UNSAFE_CHARS.sub("-", name.lower()).strip("-")
+    return f"{slug}.yaml"
 
 
 def generate(library: ProcessLibrary, output_dir: str | Path) -> list[Path]:
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    # Pre-flight: check for protected filename collisions before writing anything
-    filenames = {_safe_filename(proc.name): proc for proc in library.processes}
-    for fname in filenames:
+    # Pre-flight: group processes by derived filename to detect collisions
+    # before writing anything. Two processes that derive the same filename
+    # must never silently overwrite one another.
+    filenames: dict[str, list] = {}
+    for proc in library.processes:
+        filenames.setdefault(_safe_filename(proc.name), []).append(proc)
+
+    for fname, procs in filenames.items():
         if fname in PROTECTED_FILES:
             raise ValueError(
                 f"Refusing to write '{fname}': it is listed in PROTECTED_FILES"
             )
+        if len(procs) > 1:
+            names = ", ".join(repr(p.name) for p in procs)
+            raise ValueError(
+                f"Refusing to write '{fname}': multiple processes derive the same "
+                f"filename ({names}). Rename one of these processes to disambiguate."
+            )
 
     written: list[Path] = []
-    for fname, proc in filenames.items():
+    for fname, procs in filenames.items():
         dest = out / fname
-        payload = _process_to_dict(proc)
+        payload = _process_to_dict(procs[0])
         with dest.open("w", encoding="utf-8") as fh:
             yaml.dump(payload, fh, allow_unicode=True, sort_keys=False)
         written.append(dest)

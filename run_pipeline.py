@@ -36,6 +36,13 @@ def main() -> None:
     except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         sys.exit(1)
+    except Exception as exc:
+        # Catch-all for unexpected failures (e.g. missing/corrupt source file
+        # raised by python-docx) so no stack trace or internal file path is
+        # ever leaked to stderr.
+        print(f"Error: failed to process source document ({type(exc).__name__}: {exc})",
+              file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

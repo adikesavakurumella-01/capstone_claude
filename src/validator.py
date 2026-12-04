@@ -25,7 +25,14 @@ def validate_all(output_dir: str | Path) -> list[str]:
     errors: list[str] = []
     out = Path(output_dir)
 
-    for yaml_file in sorted(out.glob("*.yaml")):
+    if not out.is_dir():
+        return [f"{out}: output directory does not exist"]
+
+    yaml_files = sorted(out.glob("*.yaml"))
+    if not yaml_files:
+        return [f"{out}: no YAML files found in output directory"]
+
+    for yaml_file in yaml_files:
         try:
             with yaml_file.open(encoding="utf-8") as fh:
                 data = yaml.safe_load(fh)
@@ -43,9 +50,24 @@ def validate_all(output_dir: str | Path) -> list[str]:
 
         proc_name = data.get("name", yaml_file.stem)
 
-        for s_idx, step in enumerate(data.get("steps", [])):
+        steps = data.get("steps") or []
+        if not steps:
+            errors.append(
+                f"{yaml_file.name}: process '{proc_name}' has no steps "
+                "(requires at least one step with at least one activity)"
+            )
+
+        for s_idx, step in enumerate(steps):
             step_name = step.get("name", f"step[{s_idx}]")
-            for a_idx, activity in enumerate(step.get("activities", [])):
+
+            activities = step.get("activities") or []
+            if not activities:
+                errors.append(
+                    f"{yaml_file.name}: process '{proc_name}' > step '{step_name}': "
+                    "has no activities (requires at least one activity)"
+                )
+
+            for a_idx, activity in enumerate(activities):
                 act_name = activity.get("name", f"activity[{a_idx}]")
                 if not activity.get("ai_fit"):
                     errors.append(
