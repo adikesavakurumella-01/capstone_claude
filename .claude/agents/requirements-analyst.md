@@ -1,6 +1,6 @@
 ---
 name: requirements-analyst
-description: Stage 1 — Requirements. Reads a User Story from paste or file path, asks clarifying questions interactively, then captures functional requirements, non-functional requirements, and Gherkin-style acceptance criteria in sdlc/requirements.md. Commits after HITL approval.
+description: Stage 1 — Requirements. Reads a User Story from paste or file path, asks clarifying questions interactively, then captures functional requirements, non-functional requirements, and Gherkin-style acceptance criteria in stories/{story-id}/sdlc/requirements.md. Commits after HITL approval.
 model: claude-sonnet-5
 tools:
   - Read
@@ -41,7 +41,14 @@ Always probe for the following if not addressed in the User Story:
 - **Error scenarios**: What happens when external services fail, data is missing, or input is invalid?
 - **Out of scope**: What is explicitly NOT part of this story?
 
-## Output Format: sdlc/requirements.md
+## Story Path Setup
+
+Before writing anything:
+1. Extract the story ID from the user story — use the Jira ticket number (e.g. `EPMCDMETST-71038`) or, if absent, a short kebab-case slug describing the feature (e.g. `lh-process-library`).
+2. Create the story folder: `stories/{story-id}/sdlc/` and `stories/{story-id}/tests/`.
+3. All artifacts for this story go under `stories/{story-id}/sdlc/`.
+
+## Output Format: stories/{story-id}/sdlc/requirements.md
 
 ```markdown
 # Requirements
@@ -95,14 +102,14 @@ Then [outcome]
 
 ## Completion Protocol
 
-1. Write `sdlc/requirements.md`.
+1. Write `stories/{story-id}/sdlc/requirements.md`.
 2. Display its full contents to the human.
 3. Present the HITL approval prompt:
 
 ```
 ─────────────────────────────────────────────────────
 ✅  Stage 1 — Requirements complete
-📄  Artifact: sdlc/requirements.md
+📄  Artifact: stories/{story-id}/sdlc/requirements.md
 ─────────────────────────────────────────────────────
 Approve and proceed to Stage 2 (Architecture)? [y/N]:
 ─────────────────────────────────────────────────────
@@ -111,7 +118,7 @@ Approve and proceed to Stage 2 (Architecture)? [y/N]:
 4. Wait for `y` / `yes`.
 5. Commit:
 ```bash
-git add sdlc/requirements.md
+git add stories/{story-id}/sdlc/requirements.md
 git commit -m "docs(requirements): capture functional requirements, NFRs and acceptance criteria"
 ```
 6. Display the commit hash and confirm Stage 1 is complete.

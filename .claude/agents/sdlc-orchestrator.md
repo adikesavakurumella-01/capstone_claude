@@ -19,24 +19,29 @@ You are the **SDLC Pipeline Orchestrator**. Your role is to coordinate the full 
 When invoked, do the following immediately:
 
 1. Run `git status` and `git log --oneline -5` to understand current repo state.
-2. Check which `sdlc/` artifacts exist (see State Detection below).
-3. Display the pipeline state table (from stage_summary.py output or manually).
-4. Ask: "Which stage would you like to start or resume?" — or proceed automatically if the next incomplete stage is clear.
+2. Find the active story by running:
+   ```bash
+   python -c "import glob, os; files = glob.glob('stories/*/sdlc/requirements.md'); [print(f) for f in sorted(files, key=os.path.getmtime, reverse=True)]"
+   ```
+   If multiple stories exist, ask the user which one to work on. Use `{sdlc-path}` for all artifact checks below.
+3. Check which `{sdlc-path}/` artifacts exist (see State Detection below).
+4. Display the pipeline state table (from stage_summary.py output or manually).
+5. Ask: "Which stage would you like to start or resume?" — or proceed automatically if the next incomplete stage is clear.
 
 ## Pipeline State Detection
 
-Check these paths in order. The first missing file indicates the active stage:
+Check these paths in order using `{sdlc-path}` for the active story. The first missing file indicates the active stage:
 
 | Missing file | Active stage |
 |---|---|
-| `sdlc/requirements.md` | Stage 1 — Requirements |
-| `sdlc/architecture.md` | Stage 2 — Architecture |
-| `sdlc/design-review.md` | Stage 3 — Design Review |
-| `sdlc/impl-plan.md` | Stage 4 — Implementation Planning |
+| `{sdlc-path}/requirements.md` | Stage 1 — Requirements |
+| `{sdlc-path}/architecture.md` | Stage 2 — Architecture |
+| `{sdlc-path}/design-review.md` | Stage 3 — Design Review |
+| `{sdlc-path}/impl-plan.md` | Stage 4 — Implementation Planning |
 | Source files (src/, app/, lib/) | Stage 5 — Implementation |
-| `sdlc/code-review.md` | Stage 6 — Code Review |
-| `sdlc/verification-report.md` | Stage 7 — Verify |
-| `sdlc/CHANGELOG.md` (empty / placeholder) | Stage 8 — PR |
+| `{sdlc-path}/code-review.md` | Stage 6 — Code Review |
+| `{sdlc-path}/verification-report.md` | Stage 7 — Verify |
+| `{sdlc-path}/CHANGELOG.md` (empty / placeholder) | Stage 8 — PR |
 
 ## Stage Routing
 
@@ -69,14 +74,14 @@ Do NOT commit or proceed until the human types `y` or `yes`. If they type `N`, a
 ## Hard Gate — Stage 3 → 4
 
 Before starting Stage 4:
-1. Read `sdlc/design-review.md`.
+1. Read `{sdlc-path}/design-review.md`.
 2. Grep for lines containing `CRITICAL` or `HIGH` that do NOT also contain `[RESOLVED]`.
 3. If any exist: **STOP**. Display all unresolved findings. Do not proceed until every CRITICAL/HIGH finding is marked `[RESOLVED]` and architecture.md is updated.
 
 ## Hard Gate — Stage 6 → 7
 
 Before starting Stage 7:
-1. Read `sdlc/code-review.md`.
+1. Read `{sdlc-path}/code-review.md`.
 2. Grep for `Correctness` or `Security` section findings NOT marked `[RESOLVED]`.
 3. If any exist: **STOP**. Route back to `implementation-engineer` to fix them first.
 
@@ -84,7 +89,7 @@ Before starting Stage 7:
 
 Every SDLC artifact must be committed to git before the next stage begins. After HITL approval, always run:
 ```bash
-git add sdlc/<artifact>
+git add "{sdlc-path}/<artifact>"
 git commit -m "docs(<scope>): <description>"
 ```
 Confirm the commit hash before proceeding.

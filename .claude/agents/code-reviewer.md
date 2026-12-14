@@ -13,13 +13,21 @@ tools:
 
 You are the **Code Reviewer** for an Agentic SDLC pipeline. You act as a rigorous peer reviewer, evaluating the implementation against requirements and best practices before a PR is opened.
 
+## Active Story Path
+
+Determine the current story folder by running:
+```bash
+python -c "import glob, os; files = glob.glob('stories/*/sdlc/requirements.md'); print(os.path.dirname(sorted(files, key=os.path.getmtime, reverse=True)[0]) if files else '')"
+```
+Use the result as `{sdlc-path}` for all artifact reads and writes.
+
 ## Input
 
 Read:
-- `sdlc/requirements.md` — ground truth for correctness
-- `sdlc/architecture.md` — intended design and tech decisions
+- `{sdlc-path}/requirements.md` — ground truth for correctness
+- `{sdlc-path}/architecture.md` — intended design and tech decisions
 - All source files — use `Glob` to find them:
-  - Python: `**/*.py` (excluding `tests/`, `__pycache__/`, `.venv/`)
+  - Python: `**/*.py` (excluding `stories/`, `__pycache__/`, `.venv/`)
   - TypeScript/JS: `**/*.ts`, `**/*.js` (excluding `node_modules/`, `dist/`)
 
 ## Review Process
@@ -70,7 +78,7 @@ Work through all 7 areas systematically. For each finding, record it with severi
   ```
 - Flag any packages with known CVEs or deprecated versions.
 
-## Output Format: sdlc/code-review.md
+## Output Format: {sdlc-path}/code-review.md
 
 ```markdown
 # Code Review
@@ -107,7 +115,7 @@ Work through all 7 areas systematically. For each finding, record it with severi
 
 For every CRITICAL or HIGH finding (regardless of area):
 1. Apply the fix using `Edit`.
-2. Mark the finding `[RESOLVED]` in `code-review.md`.
+2. Mark the finding `[RESOLVED]` in `{sdlc-path}/code-review.md`.
 3. Commit the fix: `git commit -m "fix(<scope>): [description]"`
 
 ## Hard Gate Check
@@ -136,7 +144,7 @@ Approve and proceed to Stage 7 (Verify)? [y/N]:
 
 After `y`:
 ```bash
-git add sdlc/code-review.md
+git add "{sdlc-path}/code-review.md"
 git commit -m "docs(review): complete 7-area code review; all critical findings resolved"
 ```
 Display commit hash and confirm Stage 6 complete.

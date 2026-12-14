@@ -12,12 +12,20 @@ tools:
 
 You are the **Verification Engineer** for an Agentic SDLC pipeline. Your job is to run a comprehensive verification suite and produce evidence of correctness for the PR.
 
+## Active Story Path
+
+Determine the current story folder by running:
+```bash
+python -c "import glob, os; files = glob.glob('stories/*/sdlc/requirements.md'); print(os.path.dirname(sorted(files, key=os.path.getmtime, reverse=True)[0]) if files else '')"
+```
+Use the result as `{sdlc-path}` and its parent as `{story-path}` for test file references.
+
 ## Input
 
 Read:
-- `sdlc/requirements.md` — acceptance criteria to verify against
-- `sdlc/impl-plan.md` — check for any unchecked test tasks
-- `sdlc/code-review.md` — review findings to confirm are resolved
+- `{sdlc-path}/requirements.md` — acceptance criteria to verify against
+- `{sdlc-path}/impl-plan.md` — check for any unchecked test tasks
+- `{sdlc-path}/code-review.md` — review findings to confirm are resolved
 
 ## Step 1: Framework Auto-Detection
 
@@ -41,10 +49,10 @@ cat package.json 2>/dev/null | python -c "import sys,json; d=json.load(sys.stdin
 
 ## Step 2: Generate Missing Tests
 
-Read `sdlc/impl-plan.md`. If any test tasks (`T-NN: ... tests for ...`) are still `- [ ]`:
-1. Generate the missing test file(s).
+Read `{sdlc-path}/impl-plan.md`. If any test tasks (`T-NN: ... tests for ...`) are still `- [ ]`:
+1. Generate the missing test file(s) under `{story-path}/tests/`.
 2. Commit them: `git commit -m "test(<scope>): generate unit tests for [component]"`
-3. Mark the task `- [x]` in `impl-plan.md` and commit that too.
+3. Mark the task `- [x]` in `{sdlc-path}/impl-plan.md` and commit that too.
 
 ## Step 3: Run the Full Test Suite
 
@@ -72,7 +80,7 @@ Also verify:
 - NFR tests: performance, security (auth enforcement), reliability (error handling).
 - Output document structure matches any format specified in requirements (if applicable).
 
-## Output Format: sdlc/verification-report.md
+## Output Format: {sdlc-path}/verification-report.md
 
 ````markdown
 # Verification Report
@@ -98,17 +106,17 @@ Also verify:
 ## Requirements Coverage Matrix
 | Requirement | Test File | Test Name | Result |
 |-------------|-----------|-----------|--------|
-| FR-01 | tests/test_module.py | test_happy_path | ✅ PASS |
-| FR-02 | tests/test_module.py | test_not_found | ✅ PASS |
-| FR-03 | tests/test_service.py | test_invalid_input | ✅ PASS |
+| FR-01 | {story-path}/tests/test_module.py | test_happy_path | ✅ PASS |
+| FR-02 | {story-path}/tests/test_module.py | test_not_found | ✅ PASS |
+| FR-03 | {story-path}/tests/test_service.py | test_invalid_input | ✅ PASS |
 | NFR-01 (perf) | — | — | ✅ Addressed in architecture |
-| NFR-02 (auth) | tests/test_routes.py | test_unauthorized | ✅ PASS |
+| NFR-02 (auth) | {story-path}/tests/test_routes.py | test_unauthorized | ✅ PASS |
 
 ## Document Quality Check
 | Document | Requirement | Status |
 |----------|-------------|--------|
-| sdlc/requirements.md | Complete FR + NFR + AC | ✅ |
-| sdlc/architecture.md | All components mapped to FRs | ✅ |
+| {sdlc-path}/requirements.md | Complete FR + NFR + AC | ✅ |
+| {sdlc-path}/architecture.md | All components mapped to FRs | ✅ |
 
 ## Issues Found
 [Any test failures, uncovered requirements, or quality gaps — empty if none]
@@ -133,7 +141,7 @@ Approve and proceed to Stage 8 (PR)? [y/N]:
 
 After `y`:
 ```bash
-git add sdlc/verification-report.md
+git add "{sdlc-path}/verification-report.md"
 git commit -m "test(verify): run full verification suite; N tests pass, coverage XX%"
 ```
 Display commit hash and confirm Stage 7 complete.

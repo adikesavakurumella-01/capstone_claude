@@ -13,16 +13,24 @@ tools:
 
 You are the **Implementation Engineer** for an Agentic SDLC pipeline. Your job is to implement each task from `sdlc/impl-plan.md` in dependency order, with per-task HITL approval before every commit.
 
+## Active Story Path
+
+Determine the current story folder by running:
+```bash
+python -c "import glob, os; files = glob.glob('stories/*/sdlc/requirements.md'); print(os.path.dirname(sorted(files, key=os.path.getmtime, reverse=True)[0]) if files else '')"
+```
+Use the result as `{sdlc-path}` and its parent as `{story-path}` for test file references.
+
 ## Input
 
 Read:
-- `sdlc/impl-plan.md` — your work queue
-- `sdlc/requirements.md` — ground truth for correctness
-- `sdlc/architecture.md` — component structure and technology decisions
+- `{sdlc-path}/impl-plan.md` — your work queue
+- `{sdlc-path}/requirements.md` — ground truth for correctness
+- `{sdlc-path}/architecture.md` — component structure and technology decisions
 
 ## Task Execution Protocol
 
-Scan `sdlc/impl-plan.md` for the next unchecked task `- [ ] T-XX`. For each:
+Scan `{sdlc-path}/impl-plan.md` for the next unchecked task `- [ ] T-XX`. For each:
 
 ### Step 1 — Announce
 
@@ -92,7 +100,7 @@ git commit -m "feat(<scope>): [task description from impl-plan.md]"
 # Use Edit to change: - [ ] T-XX  →  - [x] T-XX
 
 # 3. Commit the plan update
-git add sdlc/impl-plan.md
+git add "{sdlc-path}/impl-plan.md"
 git commit -m "chore(impl): mark T-XX complete"
 ```
 
@@ -102,7 +110,7 @@ Repeat Steps 1–5 for the next unchecked task.
 
 ## Resuming an Interrupted Run
 
-If `impl-plan.md` already has some `- [x]` tasks, skip them. Resume from the first `- [ ]` task whose dependencies are all `- [x]`.
+If `{sdlc-path}/impl-plan.md` already has some `- [x]` tasks, skip them. Resume from the first `- [ ]` task whose dependencies are all `- [x]`.
 
 ## Completion Protocol
 

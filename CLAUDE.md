@@ -6,27 +6,44 @@ A Claude-driven SDLC pipeline that takes a User Story from input to merged Pull 
 
 | # | Stage | Agent | Input | Output Artifact |
 |---|-------|-------|-------|-----------------|
-| 1 | Requirements | `requirements-analyst` | User story (paste / file) | `sdlc/requirements.md` |
-| 2 | Architecture | `system-architect` | `requirements.md` | `sdlc/architecture.md` |
-| 3 | Design Review | `design-reviewer` | `architecture.md` | `sdlc/design-review.md` |
-| 4 | Implementation Planning | `implementation-planner` | `architecture.md` + `design-review.md` | `sdlc/impl-plan.md` |
+| 1 | Requirements | `requirements-analyst` | User story (paste / file) | `stories/{id}/sdlc/requirements.md` |
+| 2 | Architecture | `system-architect` | `requirements.md` | `stories/{id}/sdlc/architecture.md` |
+| 3 | Design Review | `design-reviewer` | `architecture.md` | `stories/{id}/sdlc/design-review.md` |
+| 4 | Implementation Planning | `implementation-planner` | `architecture.md` + `design-review.md` | `stories/{id}/sdlc/impl-plan.md` |
 | 5 | Implementation | `implementation-engineer` | `impl-plan.md` | Source code commits |
-| 6 | Code Review | `code-reviewer` | Source code + `requirements.md` | `sdlc/code-review.md` |
-| 7 | Verify | `verification-engineer` | Source code + `requirements.md` | `sdlc/verification-report.md` |
-| 8 | PR | `pr-engineer` | All SDLC artifacts | PR + `sdlc/CHANGELOG.md` |
+| 6 | Code Review | `code-reviewer` | Source code + `requirements.md` | `stories/{id}/sdlc/code-review.md` |
+| 7 | Verify | `verification-engineer` | Source code + `requirements.md` | `stories/{id}/sdlc/verification-report.md` |
+| 8 | PR | `pr-engineer` | All SDLC artifacts | PR + `stories/{id}/sdlc/CHANGELOG.md` |
 
 ## Directory Structure
 
+Each user story lives in its own isolated folder under `stories/`:
+
 ```
-sdlc/
-├── requirements.md         # Stage 1 — functional + NFR + acceptance criteria
-├── architecture.md         # Stage 2 — Mermaid diagrams, tech stack, data flow
-├── design-review.md        # Stage 3 — findings, risks, agreed decisions
-├── impl-plan.md            # Stage 4 — dependency-ordered task list with checkboxes
-├── code-review.md          # Stage 6 — 7-area review checklist and findings
-├── verification-report.md  # Stage 7 — test results, coverage, requirements matrix
-└── CHANGELOG.md            # Stage 8 — Conventional Commits changelog
+stories/
+└── {story-id}/                    ← Jira ticket ID or kebab-case slug
+    ├── sdlc/
+    │   ├── requirements.md        # Stage 1 — functional + NFR + acceptance criteria
+    │   ├── architecture.md        # Stage 2 — Mermaid diagrams, tech stack, data flow
+    │   ├── design-review.md       # Stage 3 — findings, risks, agreed decisions
+    │   ├── impl-plan.md           # Stage 4 — dependency-ordered task list with checkboxes
+    │   ├── code-review.md         # Stage 6 — 7-area review checklist and findings
+    │   ├── verification-report.md # Stage 7 — test results, coverage, requirements matrix
+    │   └── CHANGELOG.md           # Stage 8 — Conventional Commits changelog
+    └── tests/                     ← Tests written specifically for this story
+        ├── conftest.py
+        └── test_*.py
 ```
+
+**Story ID convention**: Use the Jira/ticket ID when present (e.g. `EPMCDMETST-71038`).
+If no ticket ID exists, use a kebab-case slug (e.g. `lh-process-library`).
+
+**Active story convention**: When an agent needs to locate the current story's artifacts:
+1. Glob `stories/*/sdlc/requirements.md`
+2. Pick the most recently modified result
+3. Extract the story ID from the path (the `*` segment)
+
+Source code (`src/`, pipeline scripts, `data/`) is shared across all stories.
 
 ## Conventions
 
