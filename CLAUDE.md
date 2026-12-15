@@ -66,7 +66,7 @@ Every stage ends with a mandatory approval prompt before commit. Claude must dis
 ```
 ─────────────────────────────────────────────────────
 ✅  Stage N — [STAGE NAME] complete
-📄  Artifact: sdlc/<artifact>.md
+📄  Artifact: stories/{story-id}/sdlc/<artifact>.md
 ─────────────────────────────────────────────────────
 Approve and proceed to Stage N+1? [y/N]:
 ─────────────────────────────────────────────────────
