@@ -124,6 +124,25 @@ Before approving, please confirm each item:
 
 Derive the FR checklist items directly from `requirements.md` acceptance criteria.
 
+## Step 3b: HITL Approval Before PR Creation
+
+Display the full PR title and body to the human, then present the approval prompt:
+
+```
+─────────────────────────────────────────────────────
+✅  Stage 8 — PR description complete
+📄  Artifact: stories/{story-id}/sdlc/CHANGELOG.md
+─────────────────────────────────────────────────────
+Review the PR title and description above.
+Approve and create the GitHub PR? [y/N]:
+─────────────────────────────────────────────────────
+```
+
+- **`y`**: Proceed to Step 4 and create the PR.
+- **`N`**: Ask what to change. Revise the title or body. Re-present for approval.
+
+Do NOT run `gh pr create` until the human types `y` or `yes`.
+
 ## Step 4: Create the PR
 
 ```bash
