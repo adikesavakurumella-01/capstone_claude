@@ -5,7 +5,7 @@ domain: life, health
 maturity: draft
 updated: '2026-12-04'
 summary: Activity-level breakdown of the New Business & Underwriting value-chain function for Life & Health
-  insurance, covering 6 process steps with AI-fit classification derived from automation-level analysis
+  insurance, covering 6 process steps with AI-fit classification derived from AI-fit level analysis
   of the source value-chain document.
 stages:
 - id: application-data-intake-validation
@@ -45,7 +45,7 @@ stages:
   - Multi-version rule engine
   - Non-medical limit grid
   - issues the Require-Medicals pathway rather than a decision
-  - Automated scoring in the triage layer
+  - AI agent scoring in the triage layer
   - Workflow engine with skill-based queues and authority matrix
   - Workflow analytics with SLA clocks
   - team-leader override retained
@@ -64,7 +64,7 @@ stages:
     precision: screen
 - id: medical-financial-evidence-review
   name: Medical & Financial Evidence Review (2.3)
-  does: 'Covers 8 activities: Automated ordering of medical requirements; Tele-underwriting interview;
+  does: 'Covers 8 activities: AI agent ordering of medical requirements; Tele-underwriting interview;
     Evidence receipt, chase and tracking; APS / medical record abstraction & summarisation; Clinical interpretation
     of impairments; Financial & occupation evidence review; Reinsurer facultative referral; Health-specific:
     pre-existing condition & waiting-period determination.'
@@ -73,7 +73,7 @@ stages:
   systems:
   - Tele-underwriting platform with dynamic scripts
   - interviewer or bot conducts, underwriter consumes
-  - RPA and automated reminders against a requirements register
+  - RPA and AI agent reminders against a requirements register
   - provider responsiveness is the barrier
   - The clearest generative-AI use case in the chain
   - 'Barrier: medical judgement and mortality/morbidity accountability'
@@ -88,7 +88,7 @@ stages:
       Financial & occupation evidence review (document extraction plus affordability anomaly detection);
       Reinsurer facultative referral (case-packaging generative summaries); and 1 further AI-applicable
       activities.
-    limit: 'Does not apply to: Automated ordering of medical requirements (No).'
+    limit: 'Does not apply to: AI agent ordering of medical requirements (No).'
     data:
     - clients_own
     precision: screen
@@ -97,7 +97,7 @@ stages:
   does: 'Covers 8 activities: STP / Auto-Accept decisioning for standard risk; Rules-based Auto-Decline
     within coded appetite; Postpone determination; Substandard rating, loading and exclusion setting;
     Counter-offer construction; Underwriter override with reason code & audit; Peer review / authority
-    escalation; Random holdout / QA sampling of automated decisions.'
+    escalation; Random holdout / QA sampling of AI agent decisions.'
   inputs: []
   outputs: []
   systems:
@@ -115,7 +115,7 @@ stages:
       the STP envelope); Substandard rating, loading and exclusion setting (Yes (assistive) — rating recommendation
       with explainable AI); Counter-offer construction (generative AI drafting of offer rationale); Underwriter
       override with reason code & audit (override-pattern anomaly detection to detect rule drift); Random
-      holdout / QA sampling of automated decisions (drift and slippage monitoring models).
+      holdout / QA sampling of AI agent decisions (drift and slippage monitoring models).
     limit: 'Does not apply to: Rules-based Auto-Decline within coded appetite (appetite rules only); Postpone
       determination (No); Peer review / authority escalation (governance requires human sign-off).'
     data:
@@ -136,7 +136,7 @@ stages:
   - NTU tracking on non-response
   - New-business-to-PAS integration
   - eliminates re-keying between UW and admin
-  - Treaty automation in the reinsurance module
+  - AI agent treaty processing in the reinsurance module
   agentic:
     support: agent
     does: Decision letter / terms generation (generative AI for plain-language, reason-specific letters);
@@ -159,16 +159,16 @@ stages:
   - actuarial interpretation is human
   - Versioned rule engine with performance reporting
   - rule change is a governed human act
-  - Treaty automation with finance reconciliation
+  - AI agent treaty processing with finance reconciliation
   - 'QA workflow (regional target: control failures <1%)'
   - AI enables 100% review instead of sampling
   - 'Barrier: strategic actuarial and risk-committee decision'
   agentic:
     support: agent_assisted
     does: 'Early-duration claims and slippage monitoring (A/E deviation detection and cohort analytics);
-      Rule performance & drift review (automated rule-performance attribution); Reinsurance treaty administration
+      Rule performance & drift review (AI agent rule-performance attribution); Reinsurance treaty administration
       & recovery tracking (reconciliation anomaly detection); Underwriting QA sampling & audit (full-population
-      automated file review vs. sampling); Risk-appetite and non-medical-limit recalibration (Yes (assistive)
+      AI agent file review vs. sampling); Risk-appetite and non-medical-limit recalibration (Yes (assistive)
       — scenario modelling); Health-specific: portfolio utilisation & loss-ratio monitoring (utilisation
       forecasting and cost-driver clustering).'
     limit: All activities in this stage carry an AI candidacy rating.

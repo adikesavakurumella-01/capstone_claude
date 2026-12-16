@@ -5,7 +5,7 @@ domain: life, health
 maturity: draft
 updated: '2026-12-04'
 summary: Activity-level breakdown of the Claims value-chain function for Life & Health insurance, covering
-  6 process steps with AI-fit classification derived from automation-level analysis of the source value-chain
+  6 process steps with AI-fit classification derived from AI-fit level analysis of the source value-chain
   document.
 stages:
 - id: claim-notification-fnol
@@ -50,7 +50,7 @@ stages:
   - regional target manual document review −40%
   - IDP pipeline
   - Image forensics plus duplicate-invoice detection in the fraud stack
-  - Automated reminder workflow with self-service upload status
+  - AI agent reminder workflow with self-service upload status
   - Provider portal/EDI with fee-schedule rules
   - exceptions and out-of-network cases are manual
   - 'Barrier: third-party timelines outside carrier control'
@@ -60,7 +60,7 @@ stages:
       data extraction from documents (OCR/NLP extraction, medical-code normalisation); Document authenticity
       & tamper checks (computer vision tamper detection, duplicate hashing); Outstanding-requirement chase
       (chase prioritisation and chatbot follow-up); Provider / hospital liaison and medical record requests
-      (Yes (assistive) — automated request generation and response parsing).
+      (Yes (assistive) — AI agent request generation and response parsing).
     limit: 'Does not apply to: Health-specific: cashless/GOP issuance & network settlement set-up (No);
       Third-party evidence gathering (police, employer, coroner) (external dependency).'
     data:
@@ -70,7 +70,7 @@ stages:
   name: Coverage & Eligibility Checks (4.3)
   does: 'Covers 7 activities: Policy status & premium-paid verification; Waiting-period, contestability
     and survival-period checks; Benefit-event and definition verification; Exclusion and pre-existing-condition
-    screening; Benefit limit, sub-limit and coordination-of-benefits check; Automated simple-case pass-through
+    screening; Benefit limit, sub-limit and coordination-of-benefits check; AI agent simple-case pass-through
     (Pay); Auto-Refer routing of failed checks.'
   inputs: []
   outputs: []
@@ -87,7 +87,7 @@ stages:
     support: agent
     does: Benefit-event and definition verification (NLP mapping of clinical findings to benefit definitions);
       Exclusion and pre-existing-condition screening (NLP condition-onset dating from medical history);
-      Automated simple-case pass-through (Pay) (confidence scoring to widen the auto-pay envelope); Auto-Refer
+      AI agent simple-case pass-through (Pay) (confidence scoring to widen the auto-pay envelope); Auto-Refer
       routing of failed checks (reason-code-based routing).
     limit: 'Does not apply to: Policy status & premium-paid verification (No); Waiting-period, contestability
       and survival-period checks (contractual rules); Benefit limit, sub-limit and coordination-of-benefits
@@ -119,7 +119,7 @@ stages:
       Health-specific: medical necessity & clinical validation (clinical guideline/protocol matching models);
       Health-specific: reasonableness of charges review (outlier/overcharging detection); Fraud, waste
       and abuse detection (anomaly detection, network/link analysis, unsupervised clustering); Non-disclosure
-      / misrepresentation investigation (Yes (assistive) — automated application-vs-claim disclosure comparison);
+      / misrepresentation investigation (Yes (assistive) — AI agent application-vs-claim disclosure comparison);
       Reinsurer and expert consultation (generative AI case-file packaging); and 1 further AI-applicable
       activities.'
     limit: 'Does not apply to: Independent Medical Examination or field investigation (physical, expert-led
@@ -178,7 +178,7 @@ stages:
       pattern mining & model retraining (supervised retraining plus unsupervised pattern discovery); Leakage
       and cost-driver analysis (leakage-driver attribution models); Health-specific: utilisation and provider-performance
       analytics (utilisation forecasting, provider clustering and outlier ranking); Feedback loop into
-      pricing and underwriting rules (automated A/E attribution and rule-impact simulation); Product and
+      pricing and underwriting rules (AI agent A/E attribution and rule-impact simulation); Product and
       wording improvement recommendations (Yes (assistive) — NLP clustering of dispute and complaint causes);
       and 1 further AI-applicable activities.'
     limit: All activities in this stage carry an AI candidacy rating.

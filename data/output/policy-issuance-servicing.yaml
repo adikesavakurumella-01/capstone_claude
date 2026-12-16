@@ -6,7 +6,7 @@ maturity: draft
 updated: '2026-12-04'
 summary: Activity-level breakdown of the Policy Issuance & Servicing (Policy Administration) value-chain
   function for Life & Health insurance, covering 5 process steps with AI-fit classification derived from
-  automation-level analysis of the source value-chain document.
+  AI-fit level analysis of the source value-chain document.
 stages:
 - id: policy-setup-in-force-creation
   name: Policy Setup & In-Force Creation (3.1)
@@ -92,7 +92,7 @@ stages:
     precision: screen
 - id: portfolio-maintenance-data-quality
   name: Portfolio Maintenance & Data Quality (3.4)
-  does: 'Covers 7 activities: Automated data-quality rule execution; Data remediation & cleansing; Customer-record
+  does: 'Covers 7 activities: AI agent data-quality rule execution; Data remediation & cleansing; Customer-record
     consolidation (customer 360); Health-specific: provider network & fee-schedule administration; Regulatory
     & statutory reporting extraction; Unclaimed / dormant policy tracing; Document and correspondence
     archive management.'
@@ -105,11 +105,11 @@ stages:
   - foundational to the unified customer and distributor view
   - Provider management module
   - contract negotiation is manual
-  - Automated regulatory-report generation from the warehouse
-  - Automated flagging plus third-party tracing
+  - AI agent regulatory-report generation from the warehouse
+  - AI agent flagging plus third-party tracing
   agentic:
     support: agent
-    does: 'Automated data-quality rule execution (anomaly and outlier detection on policy data); Data
+    does: 'AI agent data-quality rule execution (anomaly and outlier detection on policy data); Data
       remediation & cleansing (auto-correction suggestions with confidence thresholds); Customer-record
       consolidation (customer 360) (entity resolution / probabilistic matching); Health-specific: provider
       network & fee-schedule administration (OCR/NLP of provider contracts, outlier tariff detection);
@@ -128,7 +128,7 @@ stages:
   inputs: []
   outputs: []
   systems:
-  - PAS event calendar with automated pre-maturity notices
+  - PAS event calendar with AI agent pre-maturity notices
   - PAS/actuarial calculation engine
   - 'Barrier: relationship-based save conversation'
   - analytics supplies the trigger and the offer set

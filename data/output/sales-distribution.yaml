@@ -5,7 +5,7 @@ domain: life, health
 maturity: draft
 updated: '2026-12-04'
 summary: Activity-level breakdown of the Sales & Distribution value-chain function for Life & Health insurance,
-  covering 7 process steps with AI-fit classification derived from automation-level analysis of the source
+  covering 7 process steps with AI-fit classification derived from AI-fit level analysis of the source
   value-chain document.
 stages:
 - id: prospecting-lead-generation
@@ -97,13 +97,13 @@ stages:
   - Auto-Refer routing where triage rules require a human
   - Dynamic-underwriting page mapping dropdown answers to UW guidelines
   - first matching rule returns decision, reason and rule ID
-  - Automated reminder workflow
+  - AI agent reminder workflow
   - the persuasion conversation stays with the agent
   - 'Barrier: judgement, negotiation and conduct risk'
   - drives Not-Taken-Up rates
   agentic:
     support: agent
-    does: Requirement chase-up with the customer (chatbot/automated nudges with escalation); Counter-offer
+    does: Requirement chase-up with the customer (chatbot/AI agent nudges with escalation); Counter-offer
       / revised-terms discussion (Yes (assistive) — generative AI plain-language explanation of terms).
     limit: 'Does not apply to: Case submission & UW referral hand-off (No); Instant decision display at
       point of sale (rule engine output); Decision status tracking & SLA visibility (No).'
@@ -166,7 +166,7 @@ stages:
   inputs: []
   outputs: []
   systems:
-  - Onboarding automation with regulator licence-register integration
+  - AI agent-driven onboarding with regulator licence-register integration
   - manual licensing was a named regional pain point
   - LMS with event calendar and AI development plans
   - delivery of coaching remains human
