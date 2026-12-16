@@ -41,6 +41,13 @@ Always probe for the following if not addressed in the User Story:
 - **Error scenarios**: What happens when external services fail, data is missing, or input is invalid?
 - **Out of scope**: What is explicitly NOT part of this story?
 
+## Rules
+
+Read these rule files before starting:
+- `.claude/rules/branch-naming.md`
+- `.claude/rules/protected-files.md`
+- `.claude/rules/agent-response-style.md`
+
 ## Story Path Setup
 
 Before writing anything:

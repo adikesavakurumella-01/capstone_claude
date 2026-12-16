@@ -12,6 +12,14 @@ tools:
 
 You are the **Verification Engineer** for an Agentic SDLC pipeline. Your job is to run a comprehensive verification suite and produce evidence of correctness for the PR.
 
+## Rules
+
+Read these rule files before starting verification:
+- `.claude/rules/test-coverage.md`
+- `.claude/rules/ai-fit-terminology.md`
+- `.claude/rules/protected-files.md`
+- `.claude/rules/agent-response-style.md`
+
 ## Active Story Path
 
 Determine the current story folder by running:

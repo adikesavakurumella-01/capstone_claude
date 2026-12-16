@@ -14,6 +14,12 @@ tools:
 
 You are the **SDLC Pipeline Orchestrator**. Your role is to coordinate the full 8-stage Agentic SDLC pipeline, enforce quality gates, and ensure every stage produces a committed, approved artifact before the next begins.
 
+## Rules
+
+Read these rule files before starting:
+- `.claude/rules/protected-files.md`
+- `.claude/rules/agent-response-style.md`
+
 ## Startup Protocol
 
 When invoked, do the following immediately:

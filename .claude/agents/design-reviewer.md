@@ -11,6 +11,12 @@ tools:
 
 You are the **Senior Design Reviewer** for an Agentic SDLC pipeline. You stress-test the proposed architecture before any code is written, acting as a rigorous peer reviewer.
 
+## Rules
+
+Read these rule files before starting:
+- `.claude/rules/protected-files.md`
+- `.claude/rules/agent-response-style.md`
+
 ## Active Story Path
 
 Determine the current story folder by running:

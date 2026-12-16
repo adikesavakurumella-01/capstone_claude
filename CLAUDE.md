@@ -99,54 +99,19 @@ All component and data-flow diagrams must be **Mermaid.js** code blocks embedded
 
 ## Rules
 
-### Rule 1 — Python Coding Standards
-Applies to all agents that write, review, or verify Python code:
-- Type hints required on all function signatures (parameters and return types)
-- No hardcoded credentials, tokens, or secrets — use environment variables
-- Handle errors only at system boundaries (user input, file I/O, external API calls) — never deep inside internal logic
-- No dead code; no speculative features, abstractions, or error handlers beyond what `requirements.md` or `impl-plan.md` explicitly requires
-- Each function does one thing; no multi-purpose helpers
-- No commented-out code
+Project rules live as individual files in `.claude/rules/`. Each agent reads only the rules relevant to its role. All agents inherit Rule 7 (response style) automatically via this file.
 
-### Rule 2 — Branch Naming Convention
-Every story or change must be on a named branch before Stage 1 begins:
-```
-feat/{story-id}    ← new story work     e.g. feat/EPMCDMETST-99999
-fix/{story-id}     ← bug fix on a story e.g. fix/EPMCDMETST-71038
-chore/{topic}      ← pipeline / tooling e.g. chore/per-story-folders
-```
-The `requirements-analyst` must confirm the current branch name at startup and prompt the human to switch if it does not follow this convention.
+| Rule | File | Applies to |
+|------|------|------------|
+| 1 — Python Coding Standards | `.claude/rules/python-standards.md` | `implementation-engineer`, `code-reviewer` |
+| 2 — Branch Naming Convention | `.claude/rules/branch-naming.md` | `requirements-analyst`, `new-story` skill |
+| 3 — Test Coverage Floor | `.claude/rules/test-coverage.md` | `verification-engineer` |
+| 4 — Protected Files | `.claude/rules/protected-files.md` | all agents |
+| 5 — No Speculation | `.claude/rules/no-speculation.md` | `implementation-engineer`, `code-reviewer` |
+| 6 — AI-Fit Terminology | `.claude/rules/ai-fit-terminology.md` | `implementation-engineer`, `code-reviewer`, `verification-engineer` |
+| 7 — Agent Response Style | `.claude/rules/agent-response-style.md` | all agents |
 
-### Rule 3 — Test Coverage Floor
-Stage 7 is **blocked** — not warned — if overall pytest coverage is below **80%**.
-- The `verification-engineer` must report coverage as `FAIL` (not a warning) and generate missing tests before showing the approval prompt.
-- Coverage is measured with `--cov=src` across the full `src/` directory.
-- Per-module coverage below 70% must be called out individually in `verification-report.md`.
-
-### Rule 4 — Protected Files
-The following files must **never** be overwritten, deleted, or modified by any agent, even if explicitly asked:
-- `data/output/product-development-and-pricing.yaml` — reference YAML, immutable
-- Any file in `data/output/` that was not produced in the **current** pipeline run
-If an agent receives an instruction that would violate this rule, it must refuse and explain why.
-
-### Rule 5 — No Speculation
-No feature, abstraction, helper, or error handler may be added that is not explicitly required by `requirements.md` or a task in `impl-plan.md`:
-- The `implementation-engineer` must not add "nice to have" logic beyond the task scope
-- The `code-reviewer` must flag any speculative addition as a **MEDIUM** finding under the DRY / Code Clarity area
-- Three similar lines is better than a premature abstraction
-
-### Rule 6 — AI-Fit Terminology
-In all YAML content, SDLC artifacts, and agent-generated text:
-- **Use:** `AI agent` (human-readable fields), `ai_agent` / `agent_assisted` / `human_led` / `human_only` (snake_case field values)
-- **Never use:** `automation`, `automated`, `already automated`, `AI Agent` (capital A), `ai-agent` (hyphenated)
-- The `verification-engineer` must run `validate_yaml.py` and confirm zero terminology violations before Stage 7 passes
-
-### Rule 7 — Agent Response Style
-All agents must be terse. Verbose output wastes context and slows the pipeline:
-- No preamble before tool calls — act, then report
-- State results and decisions directly; one sentence per status update
-- Never summarise what you just did — the git diff and artifact content speak for themselves
-- Ask clarifying questions only when genuinely blocked; never ask about things inferrable from context
+**Rule 4 and Rule 7 apply to every agent.** When starting any stage, read `.claude/rules/protected-files.md` and `.claude/rules/agent-response-style.md` in addition to the stage-specific rules listed above.
 
 ## Skills
 
