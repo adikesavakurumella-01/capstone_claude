@@ -1,0 +1,177 @@
+slug: new-business-underwriting
+title: New Business & Underwriting
+family: industry
+domain: life, health
+maturity: draft
+updated: '2026-12-04'
+summary: Activity-level breakdown of the New Business & Underwriting value-chain function for Life & Health
+  insurance, covering 6 process steps with AI-fit classification derived from AI-fit level analysis
+  of the source value-chain document.
+stages:
+- id: application-data-intake-validation
+  name: Application Data Intake & Validation (2.1)
+  does: 'Covers 6 activities: Structured application & disclosure ingestion; Non-digital channel digitisation;
+    Automatic completeness / NIGO check; Cross-source data reconciliation; Duplicate application & aggregation
+    check; Exception queue handling for failed validation.'
+  inputs: []
+  outputs: []
+  systems:
+  - OCR/IDP pipeline
+  - Rules-based validation with automatic return-to-sender
+  - target NIGO <5 per 1,000
+  - Integration with eKYC, policy master and document store
+  - flags declaration/document mismatches
+  - 'Barrier: exception cases are heterogeneous'
+  - work-item queue with root-cause tagging
+  agentic:
+    support: agent
+    does: Non-digital channel digitisation (OCR plus computer vision document capture, NLP email parsing);
+      Automatic completeness / NIGO check (predictive NIGO models to pre-empt returns); Cross-source data
+      reconciliation (entity resolution and inconsistency detection); Exception queue handling for failed
+      validation (routing and root-cause classification).
+    limit: 'Does not apply to: Structured application & disclosure ingestion (No); Duplicate application
+      & aggregation check (deterministic aggregation rules).'
+    data:
+    - clients_own
+    precision: screen
+- id: risk-triage-case-allocation
+  name: Risk Triage & Case Allocation (2.2)
+  does: 'Covers 6 activities: Rule-based STP eligibility screen; Non-medical limit and evidence determination;
+    Risk-score / referral classification; Auto-Refer routing to underwriter queue; Workload balancing
+    & SLA prioritisation; Fast-track flagging for priority business.'
+  inputs: []
+  outputs: []
+  systems:
+  - Multi-version rule engine
+  - Non-medical limit grid
+  - issues the Require-Medicals pathway rather than a decision
+  - AI agent scoring in the triage layer
+  - Workflow engine with skill-based queues and authority matrix
+  - Workflow analytics with SLA clocks
+  - team-leader override retained
+  - Rule flags on channel, sum assured and campaign codes
+  agentic:
+    support: agent
+    does: Risk-score / referral classification (predictive mortality/morbidity triage scoring); Auto-Refer
+      routing to underwriter queue (routing optimisation (Aviva improved claim routing accuracy 30% with
+      the same pattern, McKinsey)); Workload balancing & SLA prioritisation (capacity forecasting and
+      TAT-breach prediction).
+    limit: 'Does not apply to: Rule-based STP eligibility screen (versioned rule engine); Non-medical
+      limit and evidence determination (non-medical limit table); Fast-track flagging for priority business
+      (No).'
+    data:
+    - clients_own
+    precision: screen
+- id: medical-financial-evidence-review
+  name: Medical & Financial Evidence Review (2.3)
+  does: 'Covers 8 activities: AI agent ordering of medical requirements; Tele-underwriting interview;
+    Evidence receipt, chase and tracking; APS / medical record abstraction & summarisation; Clinical interpretation
+    of impairments; Financial & occupation evidence review; Reinsurer facultative referral; Health-specific:
+    pre-existing condition & waiting-period determination.'
+  inputs: []
+  outputs: []
+  systems:
+  - Tele-underwriting platform with dynamic scripts
+  - interviewer or bot conducts, underwriter consumes
+  - RPA and AI agent reminders against a requirements register
+  - provider responsiveness is the barrier
+  - The clearest generative-AI use case in the chain
+  - 'Barrier: medical judgement and mortality/morbidity accountability'
+  - underwriter retains authority
+  - the review itself is judgemental
+  agentic:
+    support: agent_assisted
+    does: Tele-underwriting interview (speech-to-text plus NLP disclosure extraction, adaptive questioning);
+      Evidence receipt, chase and tracking (chase prioritisation and provider-SLA prediction); APS / medical
+      record abstraction & summarisation (NLP/LLM extraction and summarisation of APS and EHR text); Clinical
+      interpretation of impairments (Yes (assistive) — rating-suggestion engines with explainability);
+      Financial & occupation evidence review (document extraction plus affordability anomaly detection);
+      Reinsurer facultative referral (case-packaging generative summaries); and 1 further AI-applicable
+      activities.
+    limit: 'Does not apply to: AI agent ordering of medical requirements (No).'
+    data:
+    - clients_own
+    precision: screen
+- id: risk-assessment-pricing-decision
+  name: Risk Assessment & Pricing Decision (2.4)
+  does: 'Covers 8 activities: STP / Auto-Accept decisioning for standard risk; Rules-based Auto-Decline
+    within coded appetite; Postpone determination; Substandard rating, loading and exclusion setting;
+    Counter-offer construction; Underwriter override with reason code & audit; Peer review / authority
+    escalation; Random holdout / QA sampling of AI agent decisions.'
+  inputs: []
+  outputs: []
+  systems:
+  - Rules engine with STP criteria
+  - internal target ≥70% non-medical / ≥30% medical STP
+  - Eligibility rules with mandatory audit trail
+  - ~4% of cases in the reference outcome split
+  - Timing rules (uw-health-010)
+  - ~6% of cases in the reference split
+  - Underwriter workbench with rating tables and reinsurer manuals
+  - ~15% substandard
+  agentic:
+    support: agent_assisted
+    does: STP / Auto-Accept decisioning for standard risk (predictive mortality/morbidity scoring to widen
+      the STP envelope); Substandard rating, loading and exclusion setting (Yes (assistive) — rating recommendation
+      with explainable AI); Counter-offer construction (generative AI drafting of offer rationale); Underwriter
+      override with reason code & audit (override-pattern anomaly detection to detect rule drift); Random
+      holdout / QA sampling of AI agent decisions (drift and slippage monitoring models).
+    limit: 'Does not apply to: Rules-based Auto-Decline within coded appetite (appetite rules only); Postpone
+      determination (No); Peer review / authority escalation (governance requires human sign-off).'
+    data:
+    - clients_own
+    precision: screen
+- id: decision-communication-policy-setup
+  name: Decision Communication & Policy Setup (2.5)
+  does: 'Covers 6 activities: Decision letter / terms generation; Intermediary and customer notification;
+    Revised-terms acceptance capture; Handover to policy administration & billing; Reinsurance cession
+    recording; Exception escalation & complaint handling on decisions.'
+  inputs: []
+  outputs: []
+  systems:
+  - Template-driven document composition
+  - generative drafting improves clarity of loadings and exclusions
+  - Event-driven omnichannel notification with agent cockpit alert
+  - e-signature plus payment adjustment
+  - NTU tracking on non-response
+  - New-business-to-PAS integration
+  - eliminates re-keying between UW and admin
+  - AI agent treaty processing in the reinsurance module
+  agentic:
+    support: agent
+    does: Decision letter / terms generation (generative AI for plain-language, reason-specific letters);
+      Exception escalation & complaint handling on decisions (Yes (assistive) — case summarisation for
+      the reviewer).
+    limit: 'Does not apply to: Intermediary and customer notification (No); Revised-terms acceptance capture
+      (No); Handover to policy administration & billing (No); Reinsurance cession recording (No).'
+    data:
+    - clients_own
+    precision: screen
+- id: post-issue-monitoring-portfolio-management
+  name: Post-Issue Monitoring & Portfolio Management (2.6)
+  does: 'Covers 6 activities: Early-duration claims and slippage monitoring; Rule performance & drift
+    review; Reinsurance treaty administration & recovery tracking; Underwriting QA sampling & audit; Risk-appetite
+    and non-medical-limit recalibration; Health-specific: portfolio utilisation & loss-ratio monitoring.'
+  inputs: []
+  outputs: []
+  systems:
+  - Portfolio analytics on the data warehouse
+  - actuarial interpretation is human
+  - Versioned rule engine with performance reporting
+  - rule change is a governed human act
+  - AI agent treaty processing with finance reconciliation
+  - 'QA workflow (regional target: control failures <1%)'
+  - AI enables 100% review instead of sampling
+  - 'Barrier: strategic actuarial and risk-committee decision'
+  agentic:
+    support: agent_assisted
+    does: 'Early-duration claims and slippage monitoring (A/E deviation detection and cohort analytics);
+      Rule performance & drift review (AI agent rule-performance attribution); Reinsurance treaty administration
+      & recovery tracking (reconciliation anomaly detection); Underwriting QA sampling & audit (full-population
+      AI agent file review vs. sampling); Risk-appetite and non-medical-limit recalibration (Yes (assistive)
+      — scenario modelling); Health-specific: portfolio utilisation & loss-ratio monitoring (utilisation
+      forecasting and cost-driver clustering).'
+    limit: All activities in this stage carry an AI candidacy rating.
+    data:
+    - clients_own
+    precision: screen

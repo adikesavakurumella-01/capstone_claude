@@ -1,0 +1,539 @@
+slug: product-development-and-pricing
+title: Product development and pricing, concept to launch
+family: industry
+domain: life, health and general
+maturity: draft
+updated: 2026-07-31
+summary: >
+  How an insurer takes a product concept from somebody's idea to a policy on
+  sale, end to end, with what an agent does at each stage and what it does not.
+  The shape holds across life, health and general; the effort does not. The
+  support mix is on the page above; it is not repeated here, because a count in
+  prose goes stale the first time a stage is added.
+
+  It is written down because the usual objection to agentic support here — that
+  an actuary would have to run complex models — is right about two stages and
+  says nothing about the other twelve.
+
+  The sequence below reads as a line and is not one. Stages 3 to 9 iterate,
+  often many times: a design change moves the assumptions, the assumptions move
+  the price, the price moves the reinsurance, the reinsurance moves the capital,
+  and the capital sends it back to the design. The arithmetic in stage 5 is a
+  deterministic cashflow projection and is not the obstacle. The obstacles are
+  the assumption basis in stage 4, the behaviour nobody has data for, and the
+  fact that a person signs.
+
+# ---------------------------------------------------------------------------
+actors:
+  - id: product-owner
+    title: Product owner or proposition lead
+    note: Owns the concept, the design decisions and the business case for it
+  - id: pricing-actuary
+    title: Pricing actuary
+    note: >
+      Owns the assumption basis and the indicative price. Qualified, and
+      professionally accountable for what carries their name
+  - id: appointed-actuary
+    title: Appointed Actuary or Chief Actuary
+    note: >
+      Signs the filing basis personally. In most APAC regimes a statutory role
+      with a duty to the regulator alongside the duty to the employer
+  - id: actuarial-analyst
+    title: Actuarial analyst
+    note: >
+      Does the analysis under supervision. A real job, and the one an agent
+      substitutes for rather than the two above
+  - id: underwriting
+    title: Chief Underwriter
+    note: Owns the underwriting rules, the decline criteria and the loadings
+  - id: reinsurer
+    title: Reinsurer
+    note: >
+      External. Prices novel concepts as part of winning the treaty, which makes
+      them the cheapest route to a rate and a competitor to doing it in-house
+  - id: capital
+    title: Capital and ALM function
+    note: Solvency capital, asset-liability matching, scenario generation
+  - id: reporting
+    title: Reporting actuaries
+    note: IFRS 17 measurement model, expense allocation, onerous-contract testing
+  - id: risk
+    title: Risk function or CRO
+    note: >
+      Risk appetite, and whether a new exposure fits inside it. Says what
+      "viable" means before anyone tests against it
+  - id: finance
+    title: Finance
+    note: The expense base, the allocation policy, and the volume plan it feeds
+  - id: legal
+    title: Legal and compliance
+    note: >
+      Permissibility, policy wording, conduct and target market, the filing
+      route
+  - id: distribution
+    title: Distribution
+    note: >
+      Whether the channel exists, what it costs, how much it will sell, and what
+      it will do with the design
+  - id: operations
+    title: Operations and IT
+    note: Policy administration, claims configuration, the things that make it sellable
+
+# ---------------------------------------------------------------------------
+stages:
+
+  - id: concept-intake
+    name: Concept intake and framing
+    does: >
+      Someone proposes a product. Establish what problem it solves, for whom,
+      through what channel, and what would make it not worth doing. Most
+      concepts should die here and most do not, which is the first place the
+      process leaks.
+    inputs: [market signal, distribution request, competitor launch, regulatory change]
+    outputs: [concept brief, kill criteria]
+    systems: []
+    gate: >
+      The concept is specified to a benefit trigger, or it goes back. "Cancer
+      cover" is not a trigger.
+    agentic:
+      support: agent_assisted
+      does: >
+        Drafts the concept brief from a two-line idea, enumerates the design
+        variants the market already contains, and applies the specification
+        checklist so a concept that is not yet a concept is caught here rather
+        than three stages later.
+      limit: >
+        Does not decide whether to pursue it. The kill criteria are the product
+        owner's judgement about their own business and an agent has no standing
+        to set them.
+      data: [bindable]
+      precision: screen
+
+  - id: market-and-competitor-scan
+    name: Market and competitor scan
+    does: >
+      What is already sold, by whom, at what price, with what benefit structure,
+      exclusions and waiting periods. What the regulator has changed recently.
+      Where rate filings are public, teardown of the competitor rate tables.
+    inputs: [concept brief]
+    outputs: [competitive landscape, regulatory position, price points]
+    systems: [market research subscriptions, regulator publications]
+    agentic:
+      support: agent
+      does: >
+        The whole stage, and at least as well as a person, because breadth is
+        the binding constraint and an agent reads every carrier's product pages
+        in one pass. Back-solving an implied risk premium from a competitor's
+        retail rate over an assumed loss ratio range is a standard
+        order-of-magnitude move and is arithmetic.
+      limit: >
+        Cannot see private rate filings in markets that do not publish them, and
+        cannot tell you why a competitor withdrew a product, which is usually
+        the most useful thing about it.
+      data: [bindable]
+      precision: screen
+
+  - id: product-design
+    name: Product design, channel and volume
+    does: >
+      Benefit triggers, benefit shape, exclusions, waiting and survival periods,
+      sum insured bands, term, underwriting basis, eligibility, and how the
+      channel verifies it at point of sale. With it, the volume plan: how many,
+      through which channel, at what acquisition cost.
+    inputs: [concept brief, competitive landscape]
+    outputs:
+      - product specification
+      - draft benefit schedule
+      - volume and channel plan
+      - target market statement
+    systems: []
+    gate: >
+      Every field specified. An unspecified field becomes an assumption
+      somewhere downstream and nobody remembers who made it.
+    agentic:
+      support: agent_assisted
+      does: >
+        Drafts specification variants, checks them against the market scan for
+        features that already exist, and flags the design choices that decide
+        screenability later — fixed benefit versus indemnity, capped versus
+        uncapped, underwritten versus simplified issue.
+      limit: >
+        Cannot anticipate how the design will be gamed. Who self-selects in,
+        where lapse-and-reentry becomes rational, what a volume-paid salesforce
+        does with the eligibility rules. This is what kills products, there is
+        by definition no data for a design that has never existed, and people
+        are not much better at it either. Does not produce the volume plan,
+        which is a commitment somebody carries a target for.
+      data: [bindable, clients_own]
+      referral:
+        - to: distribution
+          what: >
+            whether the channel exists, whether it can verify eligibility, and
+            the volume plan the pricing depends on
+        - to: underwriting
+          what: whether the stated underwriting basis is operable at this price point
+        - to: legal
+          what: permissibility and the target market, before anything is priced
+
+  - id: assumption-setting
+    name: Assumption setting and experience analysis
+    does: >
+      Mortality, morbidity or incidence; lapse and persistency by duration and
+      channel; expenses and the allocation basis; commission; inflation;
+      investment return. For an existing line this is an experience
+      investigation against the carrier's own book. For a new one it is analogy,
+      and the analogy is the judgement.
+    inputs: [product specification, own experience data, industry tables, reinsurer manuals]
+    outputs: [assumption basis, assumption register, expense allocation]
+    systems: [policy administration, claims, general ledger, experience study tooling]
+    gate: >
+      Every rate carries its population definition: population, selection,
+      underwriting basis, age and sex definition, geography where measured,
+      period, and what the numerator counts.
+    agentic:
+      support: human_led
+      does: >
+        Assembles candidate rates from public sources with the full population
+        definition attached, runs the transfer check against the population the
+        product will actually be sold to, states the mismatches, and produces a
+        range wide enough to cover them. Does the experience-study plumbing —
+        exposure-weighted actual-to-expected by duration, age band and channel —
+        which is fiddly, mechanical and where quiet errors live.
+      limit: >
+        Does not choose the basis. The actuary knows the 2019 cohort was
+        polluted by a distribution channel that no longer exists, and that is
+        written down nowhere. Where a transfer produces a range open at one end
+        — a general-population rate bounding a simplified-issue product from
+        below with nothing bounding it above — an agent must stop rather than
+        invent the upper bound.
+      data: [bindable, licensed, clients_own]
+      precision: screen
+      referral:
+        - to: reinsurer
+          what: insured-lives rates for a design with no own experience
+        - to: finance
+          what: the expense base and the allocation policy
+        - to: pricing-actuary
+          what: selection of the basis, and ownership of it
+
+  - id: pricing-and-profit-test
+    name: Pricing model and profit test
+    does: >
+      Project cashflows per model point over the contract life, including the
+      statutory reserving basis, decrements, tax and reinsurance. Discount, and
+      produce value of new business, internal rate of return, profit margin, new
+      business strain and payback. Solve for the premium that meets the target.
+    inputs: [assumption basis, product specification, expense allocation, volume and channel plan]
+    outputs: [pricing model, premium rates, profit metrics]
+    systems: [Prophet, AXIS, RAFM, or Python and a spreadsheet]
+    agentic:
+      support: agent_assisted
+      does: >
+        Builds and runs the model. This is the stage most often cited as the
+        reason agents cannot help here, and the projection itself is
+        deterministic arithmetic over model points. The arithmetic is not the
+        obstacle.
+      limit: >
+        Produces a screening range, not a price, and an agent-built model is not
+        the carrier's model of record. A filing basis runs inside the sanctioned
+        model estate under model governance, with version control, validation
+        and sign-off — which is a separate obstacle from whether the maths is
+        right, and the one a Chief Actuary raises. An indicative price is a rung
+        2 output owned by a qualified actuary who has accepted the basis; a
+        filing basis is rung 3 and the Appointed Actuary signs it personally.
+      data: [clients_own]
+      precision: screen
+      referral:
+        - to: pricing-actuary
+          what: the indicative price, and ownership of the model's basis
+
+  - id: sensitivity-and-stress
+    name: Sensitivity, scenario and stress testing
+    does: >
+      Vary every assumption across its plausible range. Establish which one the
+      answer depends on, and at what point the product stops being viable.
+      Stochastic where the product carries guarantees or options.
+    inputs: [pricing model, assumption basis, risk appetite]
+    outputs: [sensitivity grid, scenario results, break-even points]
+    systems: [the pricing model]
+    agentic:
+      support: agent_assisted
+      does: >
+        Runs the whole deterministic sweep, and runs far more of it than a
+        person will, because it can afford hundreds of combinations rather than
+        the six that fit in a meeting. Ranking which assumption the answer hangs
+        on is more useful than the central estimate and is routinely skipped for
+        want of time.
+      limit: >
+        Does not set the ranges — the plausible range on an assumption is the
+        assumption basis again, and that belongs to the actuary. Does not set
+        the viability threshold either, which is a risk appetite decision.
+        Stochastic valuation of guarantees needs an economic scenario generator
+        calibrated to market-consistent instruments, and an uncalibrated
+        generator is worse than none.
+      data: [clients_own]
+      referral:
+        - to: risk
+          what: risk appetite, and what counts as no longer viable
+        - to: capital
+          what: calibrated scenario generation for guarantee-bearing designs
+
+  - id: reinsurance
+    name: Reinsurance structuring and placement
+    does: >
+      Decide how much risk to keep. Structure quota share, surplus, excess of
+      loss or catastrophe cover. Obtain terms. On a novel product the reinsurer
+      is often the source of the rate as well as the capacity. Runs before
+      capital, because capital and the onerous test are assessed net of
+      reinsurance.
+    inputs: [product specification, assumption basis, volume and channel plan]
+    outputs: [treaty structure, rates on line, net cost, exposure profile]
+    systems: [reinsurance administration]
+    agentic:
+      support: human_only
+      does: >
+        Prepares the submission pack — exposure profile, specification,
+        assumption register, the questions the reinsurer will ask — which is
+        real work and is usually done late and badly.
+      limit: >
+        A reinsurance rate is a quote, not a calculation. It comes out of a
+        commercial relationship and a negotiation, and no amount of modelling
+        substitutes for asking.
+      data: [licensed, clients_own]
+      referral:
+        - to: reinsurer
+          what: terms, and on a novel design frequently the rate basis itself
+
+  - id: capital-and-accounting
+    name: Capital and accounting impact
+    does: >
+      Solvency capital requirement under the local regime, net of reinsurance,
+      and the resulting strain. Return on capital. IFRS 17 measurement model —
+      general model or premium allocation approach — and whether the contract
+      group is onerous at initial recognition.
+    inputs: [pricing model, profit metrics, treaty structure, expense allocation]
+    outputs: [capital charge, return on capital, measurement model, onerous test result]
+    systems: [capital model, IFRS 17 sub-ledger]
+    gate: >
+      A product that is onerous at initial recognition does not launch on those
+      terms, whatever the traditional profit metrics say.
+    agentic:
+      support: human_led
+      does: >
+        Where the regime publishes its standard-formula factors — Singapore's
+        RBC 2, Australia's LPS and GPS prudential standards, and Hong Kong's RBC
+        among them — computes a screening capital charge and the resulting
+        strain from the published tables, and states which regime and which
+        table it used.
+      limit: >
+        Produces nothing where a regime's factors are not public: a guessed
+        capital charge produces a return on capital that looks like a result.
+        Produces nothing on the accounting side at all. The onerous test needs
+        the entity's own measurement model and its actual expense allocation,
+        and under the premium allocation approach it is a presumption to rebut
+        on facts and circumstances rather than a calculation to run — which
+        model applies has to be established first, and that is the reporting
+        actuaries' call.
+      data: [bindable, clients_own, licensed]
+      precision: screen
+      referral:
+        - to: capital
+          what: the capital charge and strain the carrier will stand behind
+        - to: reporting
+          what: measurement model and the onerous-contract test at initial recognition
+
+  - id: wording-and-conduct
+    name: Policy wording, disclosure and target market
+    does: >
+      Draft the policy wording, the benefit and claims definitions, the
+      exclusions, and the customer-facing disclosure. Produce the conduct
+      artefacts the market requires — a target market determination in
+      Australia, the equivalent fair-dealing and suitability records elsewhere.
+      A benefit definition that does not match what the pricing assumed is the
+      most expensive mismatch in the process, and it surfaces at the first
+      disputed claim.
+    inputs: [product specification, target market statement, premium rates]
+    outputs: [policy wording, benefit definitions, disclosure documents, target market determination]
+    systems: [document management, wording precedent library]
+    gate: >
+      Every priced benefit has a wording, and every wording has a priced
+      benefit. A contractual definition that is broader than the one the
+      incidence rate was measured on is a pricing error hiding in a legal
+      document.
+    agentic:
+      support: agent_assisted
+      does: >
+        Drafts wording against a precedent library, and cross-checks it both
+        ways against the benefit schedule and the assumption register —
+        exclusions present in one and not the other, a claims definition wider
+        than the rate assumed, a waiting period in the wording that differs from
+        the one in the model. This consistency check is mechanical, it is
+        exactly what agents are good at, and it is currently done by people
+        reading two documents side by side at the end of a long week.
+      limit: >
+        Does not settle the wording. A policy is a contract that will be read
+        against the carrier by a court and a regulator, and the words are legal
+        counsel's. Does not make the target market determination, which is a
+        regulated conduct obligation with a named owner.
+      data: [bindable, clients_own]
+      referral:
+        - to: legal
+          what: final wording, disclosure and the conduct artefacts
+
+  - id: review-and-approval
+    name: Peer review and product committee
+    does: >
+      Independent actuarial peer review of the basis and the model. Then the
+      product approval committee: pricing, risk, compliance, distribution,
+      operations and finance in one room deciding whether this launches.
+    inputs: [pricing model, capital results, treaty terms, specification, policy wording]
+    outputs: [peer review report, committee decision, conditions]
+    systems: [model governance register]
+    gate: Committee approval, with conditions recorded.
+    agentic:
+      support: human_only
+      does: >
+        Assembles the committee pack and maintains the audit trail from every
+        figure back to its source, which is the part that is usually thin.
+      limit: >
+        Peer review is a professional obligation discharged by a person, and the
+        committee is a governance body. An agent's output is an input to both
+        and neither is delegable. Under reliance standards an actuary who signs
+        off work inherits responsibility for it, which is why the agent's
+        contribution has to be labelled as a screening input with an explicit
+        assumption register: it bounds the reviewer's job and makes it visible.
+      data: [clients_own]
+      precision: signed
+      referral:
+        - to: pricing-actuary
+          what: independent peer review of the basis and the model
+        - to: appointed-actuary
+          what: >
+            sign-off where the regime requires it in the product file, which is
+            most of APAC
+
+  - id: regulatory-filing
+    name: Regulatory filing and approval
+    does: >
+      Assemble and submit the filing. In much of APAC this is prior approval
+      rather than file-and-use, and the regulator can and does come back.
+    inputs: [committee decision, pricing basis, policy wording, actuarial certificate]
+    outputs: [filing pack, approval or queries]
+    systems: [regulator portal]
+    gate: Approval, or the product does not go on sale.
+    agentic:
+      support: agent_assisted
+      does: >
+        Drafts the filing pack against the regulator's own checklist, tracks the
+        queries and drafts the responses, and keeps the version history straight
+        — which is where filings actually go wrong.
+      limit: >
+        The actuarial certificate is signed by the Appointed Actuary personally,
+        and the filing itself is a regulated submission made by the entity. The
+        stage output is at signed precision because a person signs it, not
+        because an agent produced anything at that level.
+      data: [bindable, clients_own]
+      precision: signed
+      referral:
+        - to: appointed-actuary
+          what: the certificate, and the basis behind it
+        - to: legal
+          what: the filing route and the submission itself
+
+  - id: build-and-launch
+    name: Build, train and launch
+    does: >
+      Configure policy administration and claims. Build the illustration and
+      quotation tools. Write the sales material, train the channel, run the
+      pilot. Most of the elapsed time sits here and almost none of the
+      discussion.
+    inputs: [approved specification, approved rates, policy wording]
+    outputs: [configured product, illustration tool, trained channel]
+    systems: [policy administration, claims, quotation engine, CRM]
+    agentic:
+      support: agent_assisted
+      does: >
+        Generates the test case library from the specification and the wording —
+        every benefit trigger, exclusion and boundary condition as an executable
+        case — reconciles the quotation engine against the pricing model, and
+        drafts the training material and the sales script from the specification
+        rather than from somebody's recollection of it.
+      limit: >
+        Does not configure the systems of record and does not train people.
+        Channel behaviour after training is the anti-selection question from
+        stage 3 arriving in the real world.
+      data: [clients_own]
+      referral:
+        - to: operations
+          what: configuration of the systems of record
+
+  - id: monitor-and-reprice
+    name: Experience monitoring and repricing
+    does: >
+      Watch actual against expected by cohort, duration and channel. Decide when
+      the basis has moved enough to reprice, subject to what the regulator
+      permits — several APAC markets constrain the frequency or the size of a
+      repricing, and the constraint differs by market and by product class.
+    inputs: [in-force data, claims data, lapse data]
+    outputs: [experience report, repricing decision]
+    systems: [policy administration, claims, data warehouse]
+    agentic:
+      support: agent_assisted
+      does: >
+        The monitoring, continuously rather than annually, with the
+        actual-to-expected split by every dimension the book carries and an
+        alert when a cohort drifts. Most carriers do this once a year because it
+        is laborious, which means they find out late.
+      limit: >
+        Does not decide to reprice. That is a commercial and conduct decision
+        with a regulatory constraint on top of it, and the direction of a drift
+        matters less than why it happened.
+      data: [clients_own]
+      precision: indicative
+      referral:
+        - to: pricing-actuary
+          what: the repricing basis and whether the evidence supports one
+
+  - id: post-implementation-review
+    name: Post-implementation review
+    does: >
+      Against the case that was approved: did the volumes arrive, did the mix
+      match, did the channel sell it to the people it was designed for, and did
+      the assumptions hold. Feeds the next concept, and the honest version of it
+      feeds the kill criteria in stage 1.
+    inputs: [experience report, volume and channel plan, committee decision]
+    outputs: [post-implementation review, revised kill criteria]
+    systems: [data warehouse]
+    agentic:
+      support: agent
+      does: >
+        The whole comparison, and at least as well as a person, because it is a
+        reconciliation of what happened against what was written down and the
+        reason it usually goes undone is that nobody has time to reread the
+        approval pack a year later. An agent has the pack, the plan and the
+        outturn and can put them side by side.
+      limit: >
+        Does not draw the organisational conclusion. Whether a shortfall means
+        the product was wrong, the channel was wrong or the forecast was
+        optimistic is a judgement about people, and writing it down is a
+        political act with an owner.
+      data: [clients_own]
+      precision: indicative
+
+# ---------------------------------------------------------------------------
+maps_to:
+  process: business-case-workflow
+  note: >
+    Phase 6b of the business case workflow is a screen across stages 3 to 6 of
+    this process, at rung 1 only, on candidates that have not yet entered it. It
+    does not perform any stage. It decides which concepts are worth an actuary
+    starting stage 4 on, and it prepares the pack for the person who does.
+
+    Stated the other way round: of the fourteen stages here, our workflow
+    contributes to four, contributes strongly to two more that sit before them,
+    and is absent from the other eight.
+
+links:
+  cases:
+    - sea-product-concept-screen
+  regulators: [OJK, IC, MAS, FSA, IRDAI, BNM, HKIA, APRA]

@@ -1,0 +1,187 @@
+slug: claims
+title: Claims
+family: industry
+domain: life, health
+maturity: draft
+updated: '2026-12-04'
+summary: Activity-level breakdown of the Claims value-chain function for Life & Health insurance, covering
+  6 process steps with AI-fit classification derived from AI-fit level analysis of the source value-chain
+  document.
+stages:
+- id: claim-notification-fnol
+  name: Claim Notification & FNOL (4.1)
+  does: 'Covers 7 activities: Omnichannel notification capture; Claimant identification & policy matching;
+    Claim registration & reference issuance; Requirement list generation for the claim type; Complexity
+    triage & routing; Health-specific: pre-authorisation intake for planned admission; Bereavement / vulnerable-customer
+    handling.'
+  inputs: []
+  outputs: []
+  systems:
+  - eClaims portal/app with conversational intake
+  - regional target 60% → 80% digital claims
+  - Policy master lookup with fuzzy matching on name/ID/DOB
+  - Claims system auto-registration with event logging
+  - Triage rules plus ML routing
+  - Aviva improved routing accuracy by 30% using this pattern (McKinsey)
+  - Provider portal/EDI intake
+  - clinical review of borderline requests is manual
+  agentic:
+    support: agent
+    does: 'Omnichannel notification capture (chatbots/voice agents for guided FNOL intake); Claimant identification
+      & policy matching (entity resolution where identifiers are incomplete); Requirement list generation
+      for the claim type (generative AI tailoring of the requirement list to the reported facts); Complexity
+      triage & routing (complexity/severity prediction and routing models); Health-specific: pre-authorisation
+      intake for planned admission (clinical NLP on pre-auth requests).'
+    limit: 'Does not apply to: Claim registration & reference issuance (No); Bereavement / vulnerable-customer
+      handling (deliberately human).'
+    data:
+    - clients_own
+    precision: screen
+- id: documentation-collection-validation-provider-interaction
+  name: Documentation Collection & Validation / Provider Interaction (4.2)
+  does: 'Covers 7 activities: Document capture & classification; Structured data extraction from documents;
+    Document authenticity & tamper checks; Outstanding-requirement chase; Provider / hospital liaison
+    and medical record requests; Health-specific: cashless/GOP issuance & network settlement set-up; Third-party
+    evidence gathering (police, employer, coroner).'
+  inputs: []
+  outputs: []
+  systems:
+  - Mobile photo capture and e-forms with OCR/IDP
+  - regional target manual document review −40%
+  - IDP pipeline
+  - Image forensics plus duplicate-invoice detection in the fraud stack
+  - AI agent reminder workflow with self-service upload status
+  - Provider portal/EDI with fee-schedule rules
+  - exceptions and out-of-network cases are manual
+  - 'Barrier: third-party timelines outside carrier control'
+  agentic:
+    support: agent
+    does: Document capture & classification (computer vision capture plus document classification); Structured
+      data extraction from documents (OCR/NLP extraction, medical-code normalisation); Document authenticity
+      & tamper checks (computer vision tamper detection, duplicate hashing); Outstanding-requirement chase
+      (chase prioritisation and chatbot follow-up); Provider / hospital liaison and medical record requests
+      (Yes (assistive) — AI agent request generation and response parsing).
+    limit: 'Does not apply to: Health-specific: cashless/GOP issuance & network settlement set-up (No);
+      Third-party evidence gathering (police, employer, coroner) (external dependency).'
+    data:
+    - clients_own
+    precision: screen
+- id: coverage-eligibility-checks
+  name: Coverage & Eligibility Checks (4.3)
+  does: 'Covers 7 activities: Policy status & premium-paid verification; Waiting-period, contestability
+    and survival-period checks; Benefit-event and definition verification; Exclusion and pre-existing-condition
+    screening; Benefit limit, sub-limit and coordination-of-benefits check; AI agent simple-case pass-through
+    (Pay); Auto-Refer routing of failed checks.'
+  inputs: []
+  outputs: []
+  systems:
+  - Real-time PAS lookup within the claims rules engine
+  - Claims rule engine (Coverage & Policy Status
+  - Coverage Eligibility & Waiting Periods)
+  - Rules cover clear-cut cases
+  - Exclusion library in the rule engine
+  - disputed onset dates need human adjudication
+  - Health adjudication engine with accumulator tracking and COB rules
+  - STP claims lane targeting the <2-day fast-track TAT
+  agentic:
+    support: agent
+    does: Benefit-event and definition verification (NLP mapping of clinical findings to benefit definitions);
+      Exclusion and pre-existing-condition screening (NLP condition-onset dating from medical history);
+      AI agent simple-case pass-through (Pay) (confidence scoring to widen the auto-pay envelope); Auto-Refer
+      routing of failed checks (reason-code-based routing).
+    limit: 'Does not apply to: Policy status & premium-paid verification (No); Waiting-period, contestability
+      and survival-period checks (contractual rules); Benefit limit, sub-limit and coordination-of-benefits
+      check (deterministic limit rules).'
+    data:
+    - clients_own
+    precision: screen
+- id: assessment-investigation-decision-adjudication
+  name: Assessment, Investigation & Decision (Adjudication) (4.4)
+  does: 'Covers 8 activities: Medical evidence review & cause determination; Health-specific: medical
+    necessity & clinical validation; Health-specific: reasonableness of charges review; Fraud, waste and
+    abuse detection; Non-disclosure / misrepresentation investigation; Independent Medical Examination
+    or field investigation; Reinsurer and expert consultation; Benefit calculation & decision recording
+    (Pay / Decline / Investigate).'
+  inputs: []
+  outputs: []
+  systems:
+  - Aviva cut complex liability assessment time by 23 days (McKinsey)
+  - Clinical rules and evidence-based protocol libraries
+  - borderline cases go to a medical officer
+  - Fee-schedule engine with provider benchmarking analytics
+  - AI fraud engine plus SIU case management
+  - 'Barrier: legal consequences of rescission'
+  - SIU/legal judgement required
+  - 'Barrier: inherently offline'
+  agentic:
+    support: agent_assisted
+    does: 'Medical evidence review & cause determination (NLP medical summarisation, severity classification);
+      Health-specific: medical necessity & clinical validation (clinical guideline/protocol matching models);
+      Health-specific: reasonableness of charges review (outlier/overcharging detection); Fraud, waste
+      and abuse detection (anomaly detection, network/link analysis, unsupervised clustering); Non-disclosure
+      / misrepresentation investigation (Yes (assistive) — AI agent application-vs-claim disclosure comparison);
+      Reinsurer and expert consultation (generative AI case-file packaging); and 1 further AI-applicable
+      activities.'
+    limit: 'Does not apply to: Independent Medical Examination or field investigation (physical, expert-led
+      activity).'
+    data:
+    - clients_own
+    precision: screen
+- id: payment-communication-closure
+  name: Payment, Communication & Closure (4.5)
+  does: 'Covers 7 activities: Payee verification & bank-detail validation; Payment execution & reconciliation;
+    Decision letter generation & delivery; Reinsurance recovery and subrogation initiation; Appeals, complaints
+    and escalation handling; Claim closure & accumulator/reserve update; Customer feedback capture (CSAT/NPS).'
+  inputs: []
+  outputs: []
+  systems:
+  - eKYC and account-verification services
+  - high-value payouts retain dual human authorisation
+  - Document composition engine
+  - unclear decline communication was a named diagnostic pain point
+  - Reinsurance recovery module
+  - subrogation pursuit is manual
+  - 'Barrier: conduct requirement for independent human reconsideration'
+  - Claims system closure workflow with actuarial reserve feed
+  agentic:
+    support: agent
+    does: Payee verification & bank-detail validation (computer vision on bank documents, payee-fraud
+      anomaly detection); Payment execution & reconciliation (reconciliation break detection); Decision
+      letter generation & delivery (generative AI for empathetic, reason-specific plain-language letters);
+      Reinsurance recovery and subrogation initiation (recovery-opportunity identification); Appeals,
+      complaints and escalation handling (Yes (assistive) — case summarisation and precedent retrieval);
+      Customer feedback capture (CSAT/NPS) (NLP theme and sentiment extraction on verbatims).
+    limit: 'Does not apply to: Claim closure & accumulator/reserve update (No).'
+    data:
+    - clients_own
+    precision: screen
+- id: post-claim-analytics-feedback-utilisation-analytics
+  name: Post-Claim Analytics & Feedback / Utilisation Analytics (4.6)
+  does: 'Covers 7 activities: Claims experience and TAT/AHT reporting; Fraud pattern mining & model retraining;
+    Leakage and cost-driver analysis; Health-specific: utilisation and provider-performance analytics;
+    Feedback loop into pricing and underwriting rules; Product and wording improvement recommendations;
+    Portfolio QA of claims decisions.'
+  inputs: []
+  outputs: []
+  systems:
+  - Real-time claims dashboards on the regional data warehouse
+  - MLOps pipeline with SIU outcome feedback
+  - model approval is governed and human
+  - Analytics on claims and payment data
+  - remediation decisions are human
+  - Health analytics suite feeding network and fee-schedule negotiation
+  - Warehouse-to-actuarial feed plus versioned rule engine
+  - rule and assumption changes are governed human decisions
+  agentic:
+    support: agent_assisted
+    does: 'Claims experience and TAT/AHT reporting (bottleneck detection and TAT-breach prediction); Fraud
+      pattern mining & model retraining (supervised retraining plus unsupervised pattern discovery); Leakage
+      and cost-driver analysis (leakage-driver attribution models); Health-specific: utilisation and provider-performance
+      analytics (utilisation forecasting, provider clustering and outlier ranking); Feedback loop into
+      pricing and underwriting rules (AI agent A/E attribution and rule-impact simulation); Product and
+      wording improvement recommendations (Yes (assistive) — NLP clustering of dispute and complaint causes);
+      and 1 further AI-applicable activities.'
+    limit: All activities in this stage carry an AI candidacy rating.
+    data:
+    - clients_own
+    precision: screen
