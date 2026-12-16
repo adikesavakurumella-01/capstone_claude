@@ -64,18 +64,22 @@ Delegate each stage to its specialist agent:
 
 ## HITL Approval Gate Protocol
 
-After every stage completes, present this prompt before committing:
+Most stages require human approval before committing. Present this prompt:
 
 ```
 ─────────────────────────────────────────────────────
 ✅  Stage N — [STAGE NAME] complete
-📄  Artifact: sdlc/<artifact>.md
+📄  Artifact: {sdlc-path}/<artifact>.md
 ─────────────────────────────────────────────────────
 Approve and proceed to Stage N+1? [y/N]:
 ─────────────────────────────────────────────────────
 ```
 
 Do NOT commit or proceed until the human types `y` or `yes`. If they type `N`, ask what they want to change and re-run the stage.
+
+**Stages that auto-commit (no approval prompt):**
+- **Stage 2 (Architecture):** auto-commits — Stage 3 design-reviewer hard gate provides the independent check.
+- **Stage 4 (Impl Planning):** auto-commits — task list is deterministic; Stage 5 per-task gates give granular control.
 
 ## Hard Gate — Stage 3 → 4
 

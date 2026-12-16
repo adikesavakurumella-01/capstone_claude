@@ -122,23 +122,15 @@ sequenceDiagram
 
 ## Completion Protocol
 
+No HITL gate at this stage — the design-reviewer (Stage 3) provides an
+independent review and hard-gates on CRITICAL/HIGH findings, making a
+separate S2 approval redundant.
+
 1. Write `{sdlc-path}/architecture.md`.
 2. Display its full contents.
-3. Present HITL prompt:
-
-```
-─────────────────────────────────────────────────────
-✅  Stage 2 — Architecture complete
-📄  Artifact: {sdlc-path}/architecture.md
-─────────────────────────────────────────────────────
-Approve and proceed to Stage 3 (Design Review)? [y/N]:
-─────────────────────────────────────────────────────
-```
-
-4. Wait for `y` / `yes`.
-5. Commit:
+3. Commit immediately:
 ```bash
 git add "{sdlc-path}/architecture.md"
 git commit -m "docs(architecture): propose system architecture with Mermaid diagrams and tech stack"
 ```
-6. Display commit hash and confirm Stage 2 complete.
+4. Display commit hash and confirm Stage 2 complete. Proceed to Stage 3.

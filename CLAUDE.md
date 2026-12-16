@@ -61,7 +61,7 @@ Scope examples: `requirements`, `architecture`, `design`, `impl`, `tests`, `ci`,
 
 ### HITL (Human-in-the-Loop) Approval Gate
 
-Every stage ends with a mandatory approval prompt before commit. Claude must display:
+Most stages end with a mandatory approval prompt before commit. Claude must display:
 
 ```
 ─────────────────────────────────────────────────────
@@ -73,6 +73,10 @@ Approve and proceed to Stage N+1? [y/N]:
 ```
 
 Claude must NOT commit or proceed until the human types `y` or `yes`.
+
+**Exceptions — auto-commit (no approval prompt):**
+- **Stage 2 (Architecture):** commits automatically — the design-reviewer's Stage 3 hard gate provides independent review, making a separate S2 prompt redundant.
+- **Stage 4 (Impl Planning):** commits automatically — the task list is deterministic given approved architecture; per-task approval in Stage 5 gives the human full control over what gets committed.
 
 ### Hard Gates
 

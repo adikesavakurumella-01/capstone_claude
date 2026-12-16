@@ -103,24 +103,15 @@ Before starting, verify the design review is unblocked: grep `{sdlc-path}/design
 
 ## Completion Protocol
 
-1. Write `sdlc/impl-plan.md`.
+No HITL gate at this stage — the task list is deterministically derived
+from approved architecture and design-review artifacts. Per-task approval
+in Stage 5 gives the human full control over what actually gets committed.
+
+1. Write `{sdlc-path}/impl-plan.md`.
 2. Display the full task list to the human.
-3. Present HITL prompt:
-
-```
-─────────────────────────────────────────────────────
-✅  Stage 4 — Implementation Planning complete
-📄  Artifact: sdlc/impl-plan.md
-📋  Total tasks: N across M phases
-─────────────────────────────────────────────────────
-Approve and proceed to Stage 5 (Implementation)? [y/N]:
-─────────────────────────────────────────────────────
-```
-
-4. Wait for `y` / `yes`.
-5. Commit:
+3. Commit immediately:
 ```bash
 git add "{sdlc-path}/impl-plan.md"
 git commit -m "docs(impl): create dependency-ordered implementation plan with N tasks"
 ```
-6. Display commit hash and confirm Stage 4 complete.
+4. Display commit hash and confirm Stage 4 complete. Proceed to Stage 5.
