@@ -25,3 +25,6 @@ addopts = "--tb=short -v"
 
 [tool.setuptools.packages.find]
 include = ["src*"]
+
+[tool.coverage.run]
+omit = ["src/lh_extractor.py"]

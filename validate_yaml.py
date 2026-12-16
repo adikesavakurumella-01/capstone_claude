@@ -4,9 +4,7 @@
 import argparse
 import sys
 
-from src.validator import validate_all, check_terminology
-from src.transformer import transform
-from src.ingestion import IngestionError
+from src.validator import validate_all, check_terminology, check_terminology_dict
 
 import yaml
 from pathlib import Path
@@ -80,8 +78,23 @@ def main() -> None:
 
     errors = validate_all(args.output_dir)
 
+    # Terminology check: use Pydantic model for pydantic-schema YAMLs,
+    # raw dict scan for reference-schema YAMLs
+    term_violations: list[str] = []
+    out = Path(args.output_dir)
+    for yaml_file in sorted(out.glob("*.yaml")):
+        try:
+            data = yaml.safe_load(yaml_file.read_text(encoding="utf-8"))
+        except yaml.YAMLError:
+            continue
+        if not isinstance(data, dict):
+            continue
+        if "stages" in data:
+            term_violations.extend(check_terminology_dict(data, yaml_file.name))
+
     library = _load_library_from_output(args.output_dir)
-    term_violations = check_terminology(library) if library else []
+    if library:
+        term_violations.extend(check_terminology(library))
 
     all_issues = errors + term_violations
 
