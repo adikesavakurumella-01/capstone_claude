@@ -27,6 +27,28 @@
           {
             "type": "command",
             "command": "python .claude/hooks/commit_validate.py"
+          },
+          {
+            "type": "command",
+            "command": "python .claude/hooks/branch_guard.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/protected_file_guard.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/protected_file_guard.py"
           }
         ]
       }
@@ -38,6 +60,15 @@
           {
             "type": "command",
             "command": "python .claude/hooks/artifact_written.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/coverage_check.py"
           }
         ]
       }
