@@ -32,7 +32,7 @@ if not any(x in command for x in ("pytest", "python -m pytest")):
 # Parse coverage from output — matches lines like:
 #   TOTAL   284   23   92%
 #   TOTAL                                284     23    92%
-coverage_re = re.compile(r"TOTAL\s+[\d\s]+(\d+)%")
+coverage_re = re.compile(r"TOTAL\s+\d+\s+\d+\s+(\d+)%")
 match = coverage_re.search(tool_output)
 
 if not match:
