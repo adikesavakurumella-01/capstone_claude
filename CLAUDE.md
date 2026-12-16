@@ -148,6 +148,16 @@ All agents must be terse. Verbose output wastes context and slows the pipeline:
 - Never summarise what you just did — the git diff and artifact content speak for themselves
 - Ask clarifying questions only when genuinely blocked; never ask about things inferrable from context
 
+## Skills
+
+Project-specific skills live in `.claude/skills/`. Invoke them with the `/` prefix.
+
+| Skill | Command | When to use |
+|-------|---------|-------------|
+| `new-story` | `/new-story` | **Before Stage 1** — validates branch name, creates `stories/{id}/sdlc/` and `stories/{id}/tests/`, displays conventions checklist |
+| `pipeline-health` | `/pipeline-health` | **Before Stage 8** — runs pytest, `validate_yaml.py`, checks all SDLC artifacts are committed and hard gates are cleared |
+| `lh-yaml-audit` | `/lh-yaml-audit` | **Any time** — audits all `data/output/*.yaml` for ai_fit coverage, terminology violations, and schema drift vs the reference file |
+
 ## Starting the Pipeline
 
 **Fresh start (Stage 1):**
