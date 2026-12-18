@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L&amp;H Pipeline</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+    .container { max-width: 760px; margin: 24px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #ccc; padding: 24px; }
+    h2 { margin-top: 0; color: #2a3a4a; }
+    .section { margin-bottom: 32px; }
+    label { display: block; margin-bottom: 8px; font-weight: bold; }
+    input[type="file"] { margin-bottom: 12px; }
+    button { background: #2a3a4a; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #3a5a7a; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #eaeaea; }
+    .status { font-size: 0.9em; padding: 2px 8px; border-radius: 4px; display: inline-block; }
+    .status-completed { background: #d4f4dd; color: #2a7c4b; }
+    .status-failed { background: #f8d7da; color: #a94442; }
+    .status-pending { background: #fff3cd; color: #856404; }
+    .link { color: #2a3a4a; text-decoration: underline; cursor: pointer; }
+    .empty { color: #888; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="section">
+      <h2>Upload .docx File</h2>
+      <form id="uploadForm" enctype="multipart/form-data">
+        <label for="docx">Select Life &amp; Health Insurance Value Chain document:</label>
+        <input type="file" id="docx" name="file" accept=".docx" required>
+        <button type="submit">Upload &amp; Run Pipeline</button>
+      </form>
+      <div id="uploadStatus" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="section">
+      <h2>Pipeline Runs</h2>
+      {% if runs %}
+      <table>
+        <thead>
+          <tr><th>Run ID</th><th>File</th><th>Timestamp</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          {% for run in runs %}
+          <tr>
+            <td style="font-family:monospace;font-size:0.85em;">{{ run.run_id[:8] }}…</td>
+            <td>{{ run.filename }}</td>
+            <td>{{ run.timestamp[:19].replace("T", " ") }}</td>
+            <td><span class="status status-{{ run.status }}">{{ run.status }}</span></td>
+            <td><a class="link" href="/runs/{{ run.run_id }}/view">View Report</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="empty">No runs yet. Upload a .docx file above to start.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("uploadStatus");
+      status.textContent = "Uploading…";
+      const formData = new FormData(e.target);
+      try {
+        const uploadRes = await fetch("/upload", { method: "POST", body: formData });
+        if (!uploadRes.ok) {
+          const err = await uploadRes.json();
+          status.textContent = "Upload failed: " + (err.detail || uploadRes.statusText);
+          return;
+        }
+        const { run_id } = await uploadRes.json();
+        status.textContent = "Running pipeline…";
+        const runRes = await fetch("/run/" + run_id, { method: "POST" });
+        const result = await runRes.json();
+        status.textContent = "Done — status: " + result.status + ". Reloading…";
+        setTimeout(() => location.reload(), 1200);
+      } catch (err) {
+        status.textContent = "Error: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

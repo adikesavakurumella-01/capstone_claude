@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Run Report — L&amp;H Pipeline</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+    .container { max-width: 760px; margin: 24px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #ccc; padding: 24px; }
+    h2 { margin-top: 0; color: #2a3a4a; }
+    h3 { color: #2a3a4a; margin-top: 20px; }
+    .meta { color: #555; font-size: 0.9em; margin-bottom: 20px; }
+    .meta span { margin-right: 16px; }
+    .status { font-size: 0.9em; padding: 2px 8px; border-radius: 4px; display: inline-block; }
+    .status-completed { background: #d4f4dd; color: #2a7c4b; }
+    .status-failed { background: #f8d7da; color: #a94442; }
+    .status-pending { background: #fff3cd; color: #856404; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .error-item { color: #a94442; font-weight: bold; }
+    .download-link { color: #2a3a4a; text-decoration: underline; }
+    .back-link { display: inline-block; margin-bottom: 16px; color: #2a3a4a; text-decoration: underline; }
+    .no-errors { color: #2a7c4b; font-weight: bold; }
+    .no-files { color: #888; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="/">← Back to runs</a>
+    <h2>Run Report</h2>
+    <div class="meta">
+      <span><strong>Run ID:</strong> <code>{{ run.run_id }}</code></span>
+      <span><strong>File:</strong> {{ run.filename }}</span>
+      <span><strong>Timestamp:</strong> {{ run.timestamp[:19].replace("T", " ") }}</span>
+      <span><strong>Status:</strong> <span class="status status-{{ run.status }}">{{ run.status }}</span></span>
+    </div>
+
+    <h3>Output Files</h3>
+    {% if run.result_files %}
+    <ul>
+      {% for path in run.result_files %}
+      {% set fname = path.split("\\")[-1].split("/")[-1] %}
+      <li>
+        <code>{{ fname }}</code>
+        <a class="download-link" href="/download/{{ run.run_id }}/{{ fname }}">Download</a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="no-files">No output files generated.</p>
+    {% endif %}
+
+    <h3>Validation Report</h3>
+    {% if run.validation_report %}
+    <ul>
+      {% for error in run.validation_report %}
+      <li class="error-item">{{ error }}</li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="no-errors">No validation errors — all checks passed.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
