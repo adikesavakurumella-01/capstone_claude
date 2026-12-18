@@ -27,4 +27,4 @@ addopts = "--tb=short -v"
 include = ["src*"]
 
 [tool.coverage.run]
-omit = ["src/lh_extractor.py"]
+omit = []
