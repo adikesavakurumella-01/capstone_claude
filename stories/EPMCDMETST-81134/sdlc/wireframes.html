@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Wireframes for EPIC EPMCDMETST-81134 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pipeline Enhancements Wireframes</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f7f7f7; margin: 0; padding: 0; }
+    .container { max-width: 700px; margin: 24px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #ccc; padding: 24px; }
+    h2 { margin-top: 0; color: #2a3a4a; }
+    .section { margin-bottom: 32px; }
+    label { display: block; margin-bottom: 8px; font-weight: bold; }
+    input[type="file"] { margin-bottom: 12px; }
+    button { background: #2a3a4a; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #eaeaea; }
+    .status { font-size: 0.95em; padding: 2px 8px; border-radius: 4px; }
+    .status.completed { background: #d4f4dd; color: #2a7c4b; }
+    .status.failed { background: #f8d7da; color: #a94442; }
+    .status.running { background: #fff3cd; color: #856404; }
+    .report-list { margin: 0; padding: 0; list-style: none; }
+    .error { color: #a94442; font-weight: bold; }
+    .download-link { color: #2a3a4a; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="section" id="upload">
+      <h2>Upload .docx File</h2>
+      <form>
+        <label for="docx">Select Document:</label>
+        <input type="file" id="docx" name="docx" accept=".docx">
+        <button type="submit">Upload & Start Pipeline</button>
+      </form>
+    </div>
+    <div class="section" id="runs">
+      <h2>Pipeline Runs</h2>
+      <table>
+        <tr><th>Run ID</th><th>Timestamp</th><th>Status</th><th>Actions</th></tr>
+        <tr>
+          <td>run_001</td>
+          <td>2024-06-12 10:23</td>
+          <td><span class="status completed">Completed</span></td>
+          <td><a href="#report" class="download-link">View Report</a></td>
+        </tr>
+        <tr>
+          <td>run_002</td>
+          <td>2024-06-12 11:05</td>
+          <td><span class="status failed">Failed</span></td>
+          <td><a href="#report" class="download-link">View Report</a></td>
+        </tr>
+        <tr>
+          <td>run_003</td>
+          <td>2024-06-12 11:42</td>
+          <td><span class="status running">Running</span></td>
+          <td><span style="color:#aaa;">N/A</span></td>
+        </tr>
+      </table>
+    </div>
+    <div class="section" id="report">
+      <h2>Validation Report: run_001</h2>
+      <ul class="report-list">
+        <li>YAML: product-development.yaml <a href="#" class="download-link">Download</a></li>
+        <li>YAML: pricing.yaml <a href="#" class="download-link">Download</a></li>
+      </ul>
+      <div>
+        <strong>Duplicate-ID Errors:</strong>
+        <ul>
+          <li class="error">ID 'LH123' found in both pricing.yaml and product-development.yaml</li>
+        </ul>
+      </div>
+      <div>
+        <strong>Terminology Issues:</strong>
+        <ul>
+          <li>Term 'Premiums' not defined in glossary</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
