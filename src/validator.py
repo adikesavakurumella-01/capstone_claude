@@ -38,6 +38,29 @@ def _detect_schema(data: dict) -> str:
     return "unknown"
 
 
+def _check_duplicate_ids(
+    items: list[dict],
+    id_field: str,
+    context: str,
+    file_name: str,
+) -> list[str]:
+    """Return errors for any duplicate values of id_field across items."""
+    errors: list[str] = []
+    seen: dict[str, int] = {}
+    for idx, item in enumerate(items):
+        item_id = item.get(id_field)
+        if item_id is None:
+            continue
+        if item_id in seen:
+            errors.append(
+                f"{file_name}: {context}: duplicate id '{item_id}' "
+                f"(first at index {seen[item_id]}, repeated at index {idx})"
+            )
+        else:
+            seen[item_id] = idx
+    return errors
+
+
 def _validate_pydantic_schema(yaml_file: Path, data: dict) -> list[str]:
     errors: list[str] = []
     proc_name = data.get("name", yaml_file.stem)
@@ -53,6 +76,8 @@ def _validate_pydantic_schema(yaml_file: Path, data: dict) -> list[str]:
             "(requires at least one step with at least one activity)"
         )
 
+    errors.extend(_check_duplicate_ids(steps, "id", f"process '{proc_name}'", yaml_file.name))
+
     for s_idx, step in enumerate(steps):
         step_name = step.get("name", f"step[{s_idx}]")
         activities = step.get("activities") or []
@@ -61,6 +86,13 @@ def _validate_pydantic_schema(yaml_file: Path, data: dict) -> list[str]:
                 f"{yaml_file.name}: process '{proc_name}' > step '{step_name}': "
                 "has no activities (requires at least one activity)"
             )
+        errors.extend(
+            _check_duplicate_ids(
+                activities, "id",
+                f"process '{proc_name}' > step '{step_name}'",
+                yaml_file.name,
+            )
+        )
         for a_idx, activity in enumerate(activities):
             act_name = activity.get("name", f"activity[{a_idx}]")
             if not activity.get("ai_fit"):
@@ -84,6 +116,8 @@ def _validate_reference_schema(yaml_file: Path, data: dict) -> list[str]:
             f"{yaml_file.name}: process '{proc_name}' has no stages "
             "(requires at least one stage)"
         )
+
+    errors.extend(_check_duplicate_ids(stages, "id", f"process '{proc_name}'", yaml_file.name))
 
     for s_idx, stage in enumerate(stages):
         stage_name = stage.get("name", f"stage[{s_idx}]")
