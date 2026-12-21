@@ -1,5 +1,5 @@
 Result: PASSED
-Tested SHA: dff6e60e92a8347b3500d9a5102706ff0f53bb89
+Tested SHA: 2bd6d0424b006ed42d3401e657522cfaef3a3cd1
 Command: pytest stories/ --cov=src --cov-report=term-missing --html=playwright-report/index.html --self-contained-html -v --tb=short
 Counts: passed 211, failed 0
 Coverage: 96%
@@ -22,4 +22,4 @@ src\validator.py        127      9    93%   70, 74, 85, 151, 155, 166-167, 211, 
 ---------------------------------------------------
 TOTAL                   612     25    96%
 - Generated html report: file:///C:/Users/adikesava_gangadhark/claude_capstone/playwright-report/index.html -
-============================ 211 passed in 28.31s =============================
+============================ 211 passed in 54.56s =============================
