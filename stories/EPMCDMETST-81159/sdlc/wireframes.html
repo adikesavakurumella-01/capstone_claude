@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- EPIC: EPMCDMETST-81159 - Enhance SDLC Pipeline Usability and Auditability -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SDLC Pipeline Wireframes</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f6f6f8; }
+    .container { max-width: 650px; margin: 32px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px #0001; padding: 24px; }
+    h2 { margin-top: 0; color: #2a3a4a; }
+    .section { margin-bottom: 40px; }
+    label { display: block; margin-bottom: 8px; font-weight: bold; }
+    input[type="file"] { margin-bottom: 16px; }
+    button, .btn { background: #2a7ae2; color: #fff; border: none; border-radius: 4px; padding: 8px 18px; cursor: pointer; font-size: 1em; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #dde; padding: 8px 6px; text-align: left; }
+    th { background: #f0f4fa; }
+    .status-success { color: #2a8a4a; font-weight: bold; }
+    .status-fail { color: #d22; font-weight: bold; }
+    .download-link { color: #2a7ae2; text-decoration: underline; cursor: pointer; }
+    .report-box { background: #f8fafc; border: 1px solid #dde; border-radius: 4px; padding: 16px; min-height: 120px; font-family: monospace; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="container section">
+    <h2>Upload .docx File</h2>
+    <form>
+      <label for="docx">Select .docx file:</label>
+      <input type="file" id="docx" name="docx" accept=".docx">
+      <button type="submit">Upload</button>
+    </form>
+  </div>
+  <div class="container section">
+    <h2>Pipeline Runs</h2>
+    <table>
+      <tr><th>Run ID</th><th>Filename</th><th>Status</th><th>Started</th><th>Actions</th></tr>
+      <tr>
+        <td>run_001</td><td>policy.docx</td>
+        <td class="status-success">Success</td>
+        <td>2024-06-20 10:12</td>
+        <td><span class="download-link">View Report</span></td>
+      </tr>
+      <tr>
+        <td>run_002</td><td>claims.docx</td>
+        <td class="status-fail">Failed</td>
+        <td>2024-06-20 09:55</td>
+        <td><span class="download-link">View Report</span></td>
+      </tr>
+    </table>
+  </div>
+  <div class="container section">
+    <h2>Validation Report / YAML Output</h2>
+    <div class="report-box">
+      Validation: OK<br>
+      Duplicate IDs: None<br>
+      <br>
+      ---<br>
+      policy_id: 12345<br>
+      name: Example Policy<br>
+      premium: 1000
+    </div>
+    <a class="btn" href="#">Download YAML</a>
+  </div>
+</body>
+</html>
